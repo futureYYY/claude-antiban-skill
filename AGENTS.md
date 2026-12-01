@@ -132,6 +132,42 @@ bash scripts/ensure-ssh-proxy.sh us-vps 127.0.0.1:7897
 - `ssh-guard.sh --live` 通过（来源不是用户家宽 IP）；
 - 想证明 fail-closed：把 Clash 退出后 `ssh us-vps` 应当**直接失败**，不是连上去。
 
+**别名之外，还要防「直接写 IP」。**
+
+`ProxyCommand` 是按 `Host` 名匹配的。任何工具（IDE 插件、GUI 客户端、临时脚本）直接写 IP 时：
+
+```bash
+ssh root@203.0.113.10 -p 2222      # 不匹配任何 Host 块 → 直连 → 真实 IP 进 auth.log
+```
+
+两件事都要做：
+
+1. 统一用 `ssh <别名>`；
+2. **给 IP 也钉一条 Host 块**（内容与别名完全一致），让 IP 形式同样走代理：
+
+```sshconfig
+Host 203.0.113.10
+    HostName 203.0.113.10
+    Port 2222
+    User root
+    IdentityFile ~/.ssh/id_ed25519
+    SetEnv SSH_CONNECT_PROXY_PORT=7897
+    ProxyCommand connect -H 127.0.0.1:7897 %h %p
+```
+
+**验证判据**：`ssh -G <IP> | grep -i '^proxycommand'` 必须有输出。空 → 这个写法在裸奔。
+
+**第三方客户端（IDE / agent）不一定读这份配置。**
+
+Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
+
+| 行为 | 判定 | 处理 |
+|---|---|---|
+| 关掉梯子后连不上 | 走系统 ssh，读 config | 安全，保持 |
+| 关掉梯子还能连上 | 自带 SSH 库，不读 config | 必须单独配代理，或开 TUN 全局接管 |
+
+验证方法只有一条：**把梯子退出，试一次远程连接。**
+
 **禁止的绕过方式**：`ssh -o ProxyCommand=none`、临时改 `~/.ssh/config` 再改回来、
 或先不过闸门就跑 `scp`/`sftp`/`rsync`（它们读同一份配置，但流程上同样先过闸门）。
 
@@ -182,6 +218,8 @@ bash scripts/ensure-ssh-proxy.sh us-vps 127.0.0.1:7897
 | 把 KYC 渠道 / 代充平台当作推荐写进文档 | 只记录事实，不写操作路径 |
 | `ssh -o ProxyCommand=none` 或改配置绕过闸门 | 等于把真实 IP 送进服务器日志 |
 | 闸门没通过就开始连服务器 / 跑远程命令 | 忘开梯子不会报错，只会默默留痕 |
+| 用 IP 而不是别名连服务器 | 不匹配 Host 块 → ProxyCommand 失效 → 真实 IP 进日志 |
+| 在未验证过的 IDE / agent 里连服务器 | 自带 SSH 库时可能直连，绕过全部闸门 |
 | 动 IMS APN 去关 IPv6 | VoLTE 承载在 IPv6 上，改错可能导致电话、短信不可用 |
 | 为「WebRTC 检测页好看」把 UDP 改成直连出口服务器 | 真实 IP 会进服务器日志，链式白做 |
 | 依赖「不开梯子就断网」 | 安卓上该设置不可靠，实测重启后照常上网 |

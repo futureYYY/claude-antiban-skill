@@ -23,6 +23,9 @@
 | 改了 IP 后链式消失 | 编辑节点会吞掉 `dialer-proxy` | 改完回读配置确认 |
 | 切「规则」模式全站打不开 | DNS 只留国外 DoH | 保持全局模式 |
 | DNS 改了不生效 | `dns_config.yaml` 覆盖了 profile | 改那个独立文件 |
+| 用 IP 直连服务器 | `ProxyCommand` 按 Host 名匹配，IP 不匹配任何块 | 给 IP 也钉一条 Host 块；`ssh -G <IP>` 能看到 proxycommand 才算过 |
+| IDE / agent 连上了但日志出现家宽 IP | 该工具自带 SSH 库，不读 `~/.ssh/config` | 关梯子试连：连不上=走系统 ssh；能连上=自带库，需单独配代理或开 TUN |
+| 某个本地代理端口挂了，浏览器静默直连 | 多端口并存时，失败的那个不会报错 | `curl -x http://127.0.0.1:<端口> https://api.ipify.org`，返回必须是目标出口 |
 | WebRTC 漏真实内网 IP | 代理类型是 HTTP | 换 Socks5 + 代理UDP |
 | 谷歌注册弹出自拍验证 | 正常做即可，同一轮最多两次 | 超两次就停，隔满 24 小时再试 |
 | 服务器跑 3 个 claude 卡死 | 1G 内存到顶 | 一次只留一个 |

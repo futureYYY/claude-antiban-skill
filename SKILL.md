@@ -1,9 +1,9 @@
 ---
 name: claude-antiban-2026
-version: 2026.11.28
+version: 2026.12.01
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.11.28 版）。从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 9 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.01 版）。从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 9 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
 description_zh: 免费开源。2026 年 11 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 9 篇专题与 13 个脚本。
 description_en: A free, open-source field guide to keeping Claude accounts alive, updated Nov 2026. Covers US residential IP validation, a Clash chain proxy, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 9 deep-dive chapters and 13 runnable scripts.
 examples:
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.11 开源版 · 更新至 2026.11.28）
+# Claude 防封全链路（2026.11 开源版 · 更新至 2026.12.01）
 
 > ## 阅读前须知
 >
@@ -303,7 +303,7 @@ examples:
 
 1. 不共享账号、不做反代 —— 一个号卖 N 个人是最快的封号方式
 2. 不在本地装 Claude Code 登录自己的号 —— 一律远程 SSH 到服务器
-3. **连服务器前必须先过闸门（硬性，不可跳过）** —— 跑 `bash scripts/ssh-guard.sh <别名>`，它检查三件事：`~/.ssh/config` 里有 `ProxyCommand connect -H 127.0.0.1:7897 %h %p`（缺了就自动补）、本地 7897 在监听、`--live` 时服务器看到的来源是中间节点。**只开「系统代理」不算**（Windows 的 OpenSSH 不读它，`ssh` 照样从真实 IP 直连）；**只靠 TUN 也不行**（忘了开、或被切成直连都不会报错）。钉上 `ProxyCommand` 才是 fail-closed：代理没开就根本连不上。细节与验收见 `AGENTS.md` 第 6 节、`references/06`
+3. **连服务器前必须先过闸门（硬性，不可跳过）**，且**别名和 IP 两种写法都要能过**（`ssh -G <目标>` 必须看到 proxycommand）；第三方 IDE/agent 要先验证它读不读系统 ssh —— 跑 `bash scripts/ssh-guard.sh <别名>`，它检查三件事：`~/.ssh/config` 里有 `ProxyCommand connect -H 127.0.0.1:7897 %h %p`（缺了就自动补）、本地 7897 在监听、`--live` 时服务器看到的来源是中间节点。**只开「系统代理」不算**（Windows 的 OpenSSH 不读它，`ssh` 照样从真实 IP 直连）；**只靠 TUN 也不行**（忘了开、或被切成直连都不会报错）。钉上 `ProxyCommand` 才是 fail-closed：代理没开就根本连不上。细节与验收见 `AGENTS.md` 第 6 节、`references/06`
 4. 不点 Clash 界面的「链式代理」按钮 —— 会静默删掉 `dialer-proxy`
 5. 验证链式只看服务器侧来源，不看出口 IP —— 出口 IP 对了也可能根本没成链
 6. 升到 Pro 后前三天维持英文，别立刻切中文
@@ -365,6 +365,7 @@ examples:
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| 2026.12.01 | 2026-12-01 | 补三处易漏点：① 用**IP 直连**会绕过按 Host 名匹配的 `ProxyCommand`，需给 IP 也钉 Host 块；② **IDE / agent 可能自带 SSH 库**，不读 `~/.ssh/config`，需关梯子试连来判定；③ 多个本地代理端口并存时，某个挂掉会让流量**静默直连**，给出 `curl -x` 判据。同步进 `AGENTS.md` §6、`00-START-HERE` Step 5、`references/06` 坑表。 |
 | 2026.11.28 | 2026-11-28 | 补两条实测：一个 Pro 升级到 Max（额度归零），另一个 Pro 周额度用到 99% 仍未封；附升级录屏（静音、画面未剪）。 |
 | 2026.11.26 | 2026-11-26 | 额度守护改为**两层判定**：新增周额度地板（≤13% 停用，落盘不重抽，`WEEK_FLOOR_PCT` 可调）；5h 仅作选号依据；命中地板/死号立即切、不受驻留限制；等待改为比「周重置+30~60min」与「5h 重置+10~30min」取更早；补 `scripts/quota-guard2-selftest.sh`（11 项自检）；文档补 CloudCLI 边界与四个 bug 复盘。 |
 | 2026.11.24 | 2026-11-24 | 新增 **Phase 11 多账号额度轮换** 与 `references/10-quota-switching.md`、`scripts/quota-guard2.sh`：响应头读 5h/7d 利用率与重置时间；剩余 10–20% 触发（每次重抽）；切换后驻留 30 分钟；双号都满时等最近重置 + 30–60 分钟随机再切；续跑串行、间隔 5–10 秒；重启保留原 model/effort。 |

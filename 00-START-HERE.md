@@ -167,6 +167,10 @@ Host <alias>
     ProxyCommand connect -H 127.0.0.1:7897 %h %p
 ```
 
+**同时给 IP 钉一条 Host 块**：`ProxyCommand` 按 Host 名匹配，直接写 IP 会绕过它。给 IP 也加同样一段配置后，两种写法都走代理。
+
+验证：`ssh -G <IP> | grep -i '^proxycommand'` 必须有输出。
+
 之后一律用 `ssh <alias>`，并且**每次连之前先过闸门**：
 
 ```bash

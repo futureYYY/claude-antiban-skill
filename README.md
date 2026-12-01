@@ -2,7 +2,7 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.11.28 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.01 ｜ 许可：MIT ｜ 作者：future
 
 一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
