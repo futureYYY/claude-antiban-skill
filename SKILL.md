@@ -1,9 +1,9 @@
 ---
 name: claude-antiban-2026
-version: 2026.12.08
+version: 2026.12.08.1
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.08 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower 不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.08.1 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower 不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
 description_zh: 免费开源。2026 年 12 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理（桌面/手机现状配置）、双服务器 SSH 链式（AdsPower 不开本机 Clash）、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 11 篇专题与 13 个脚本。
 description_en: A free, open-source field guide to keeping Claude accounts alive, updated Dec 2026. Covers US residential IP validation, a Clash chain proxy (desktop and phone setups), a two-server SSH relay for AdsPower without local Clash, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 11 deep-dive chapters and 13 runnable scripts.
 examples:
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.08）
+# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.08.1）
 
 > ## 阅读前须知
 >
@@ -32,6 +32,7 @@ examples:
 
 - **新增**：`references/12-clash-desktop-and-phone.md` —— 桌面 Clash Verge Rev（profile 脚本注入节点、dialer-proxy、TUN 排除、DNS）与手机 CMFA（链式 / KR SS 两种配置、adb 导入、四项验收）的**现状对照手册**。
 - **补坑**：手机同名配置「已激活」分不清、导入后未激活、KR 明文端口时通时断、WebRTC/QUIC 在 SSH 方案下必须禁用等。
+- **选型**：服务器之间 / 跨境上游**一律用 Shadowsocks**（gost `-F=ss://…`），不要用明文 SOCKS5；SOCKS5 只用于本机回环（如 `127.0.0.1:1080`）。SOCKS5 不加密，凭据与目标域名会暴露、可被篡改；HTTPS 内容虽仍受 TLS 保护，但"跳板→出口"这一段没有理由不加密。
 
 ## 本版调整（2026.12.07）
 
@@ -318,7 +319,7 @@ examples:
 **做什么**：
 
 1. 中转服务器建**专用账号**（强随机密码），sshd 只对该账号开密码认证 + `AllowTcpForwarding`；
-2. 中转装 gost，跑 `redirect://` → 美国出口的 SOCKS5（`-F`），靠 `SO_ORIGINAL_DST` 保留目标；
+2. 中转装 gost，跑 `redirect://` → 美国出口的 **SS**（`-F=ss://…`，服务器间也加密），靠 `SO_ORIGINAL_DST` 保留目标；
 3. iptables **按 UID 劫持**：该账号的 TCP（除 53）→ gost；该账号的 DNS → 本机 unbound；unbound 的 TCP DNS → gost。**不要用全局代理**，避免影响同机其它服务；
 4. unbound `tcp-upstream` 把 DNS 从美国发出，避免「IP 美国、DNS 中转国」；
 5. AdsPower：类型 **SSH**，主机 = 中转 IP，端口 22，账号/密码；**WebRTC 禁用**；启动参数加 `--disable-quic`；
@@ -419,7 +420,8 @@ examples:
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
-| 2026.12.08 | 2026-12-08 | 新增 `references/12-clash-desktop-and-phone.md`：桌面 Clash Verge Rev 的 profile 脚本注入（节点、`dialer-proxy`、TUN 排除、DNS）与手机 CMFA 两种配置（日本链式 / KR SS）、adb 导入与四项验收；补同名配置未激活、KR 明文端口抖动、WebRTC/QUIC 等坑。 |
+| 2026.12.08.1 | 2026-12-08 | 双服务器链式改为 **服务器之间也用 SS 加密**（`-F=ss://…@出口:34567`），明文 SOCKS5 只保留在本机回环；补「为什么不用明文 SOCKS5」与对应坑表。 |
+| 2026.12.08 | 2026-12-08 | 新增 `references/12-clash-desktop-and-phone.md`：桌面 Clash Verge Rev 的 profile 脚本注入（节点、`dialer-proxy`、TUN 排除、DNS）与手机 CMFA 两种配置（日本链式 / KR SS）、adb 导入与四项验收；补同名配置未激活、KR 明文端口抖动、WebRTC/QUIC 等坑；并明确**服务器之间/跨境上游一律用 SS（`-F=ss://…`）而不是明文 SOCKS5**。 |
 | 2026.12.07 | 2026-12-07 | 新增 **Phase 12 双服务器链式** 与 `references/11-adspower-two-hop-relay.md`：AdsPower 只填一个 SSH 端点（中转服务器），中转按专用账号 UID 透明转发到美国出口，unbound 把 DNS 也从美国发出，本机可完全不常驻 Clash；补 AdsPower 检查接口误报、`ufw limit` 静默丢并发、明文 SOCKS5 跨境被重置等坑。 |
 | 2026.12.01 | 2026-12-01 | 补三处易漏点：① 用**IP 直连**会绕过按 Host 名匹配的 `ProxyCommand`，需给 IP 也钉 Host 块；② **IDE / agent 可能自带 SSH 库**，不读 `~/.ssh/config`，需关梯子试连来判定；③ 多个本地代理端口并存时，某个挂掉会让流量**静默直连**，给出 `curl -x` 判据。同步进 `AGENTS.md` §6、`00-START-HERE` Step 5、`references/06` 坑表。 |
 | 2026.11.28 | 2026-11-28 | 补两条实测：一个 Pro 升级到 Max（额度归零），另一个 Pro 周额度用到 99% 仍未封；附升级录屏（静音、画面未剪）。 |

@@ -2,7 +2,7 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.12.08 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.08.1 ｜ 许可：MIT ｜ 作者：future
 
 一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
@@ -101,6 +101,7 @@ agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 17 执行
 - 新增 **桌面/手机 Clash 现状对照**：桌面 Clash Verge Rev 用 profile 脚本注入节点（`dialer-proxy`、TUN 排除、DNS）；手机 CMFA 两种配置（日本→美国链式 / KR SS）与 adb 导入
 - 手机验收四项：出口 IP、DNS 全美国、WebRTC 无泄露、服务器侧来源是中转 IP
 - 坑：同名配置都显示「已激活」、导入后未激活、桌面改生成物被覆盖
+- **选型**：服务器之间 / 跨境上游一律用 Shadowsocks（`-F=ss://…`），不要用明文 SOCKS5；SOCKS5 只留在本机回环
 - 详见 `references/12-clash-desktop-and-phone.md`
 
 ## 2026-12-07 更新

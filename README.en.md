@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.08 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.08.1 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -75,6 +75,7 @@ Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner abov
 - New **desktop/phone Clash setups**: Clash Verge Rev injects nodes via a profile script (`dialer-proxy`, TUN exclusions, DNS); CMFA has two profiles (Japan→US chain / KR SS) with adb import
 - Phone acceptance: exit IP, all-US DNS, no WebRTC leaks, server-side source is the relay IP
 - Pitfalls: same-named profiles both show "active", imports that are never activated, editing generated `clash-verge.yaml`
+- **Choice**: use Shadowsocks (`-F=ss://…`) for all server-to-server / cross-border upstreams, never plaintext SOCKS5; keep SOCKS5 on loopback only
 - See `references/12-clash-desktop-and-phone.md`
 
 ## Update 2026-12-07

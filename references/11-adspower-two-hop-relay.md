@@ -19,18 +19,25 @@ AdsPower
 中转服务器（韩国/香港/日本）  ── 专用账号 sshd 动态转发
   │  iptables 按 UID 劫持（只匹配这个账号）
   ▼
-本机 gost redirect ──SOCKS5（带认证）──▶ 美国出口服务器:28443 ──▶ 网站
+本机 gost redirect ──SS（加密）──▶ 美国出口服务器:34567 ──▶ 网站
   │
   └─ unbound DNS ──TCP 经同一条链──▶ 美国 ──▶ 1.1.1.1 / 8.8.8.8
 ```
 
 链路是两跳：**AdsPower → 中转 → 美国**。对 AdsPower 来说，它只看见一个 SSH 代理。
 
+### 为什么服务器之间也用 SS，而不是明文 SOCKS5
+
+- SOCKS5 只转发、不加密：韩国→美国这一段在公网是明文，SOCKS5 账号密码、目标域名、流量特征都能被看见，理论上可被篡改；
+- 网站内容多是 HTTPS，账号密码不会因此被直接读走，但"代理凭据被嗅探 + 流量可被改写"仍是真实风险；
+- SS（Shadowsocks）对这一段做加密和认证，gost 用 `-F=ss://method:password@host:port` 即可；
+- 结论：**跨境段 / 服务器到服务器段一律用 SS；SOCKS5 只用于本机回环（如 `127.0.0.1:1080`）或可信内网**。
+
 ## 三、前置条件（先实测，别假设）
 
 1. **家宽 → 中转的 22 端口可达**。注意：美国→中转通 **不等于** 家宽→中转通；必须在关掉本机代理的状态下，从家宽 `Test-NetConnection <中转IP> -Port 22` 实测。
 2. **中转服务器**：Ubuntu / Debian，可 sudo，能装 gost、unbound；最好是非生产机（如果是生产机，只加专用账号和独立服务，不碰 80/443）。
-3. **出口服务器**：已经跑着一个带认证的 SOCKS5（例如 gost `-L=socks5://user:pass@0.0.0.0:28443`），或等价的 SOCKS5。
+3. **出口服务器**：优先跑一个 **Shadowsocks**（如 shadowsocks-libev / gost `-L=ss://method:password@0.0.0.0:34567`），让"中转 → 出口"这一段也是加密的；只有实在没有 SS 时才退回带认证的 SOCKS5，并尽量只在中转/回环内使用。
 4. 云厂商（阿里云/腾讯云等）的**安全组/防火墙**与机器内 UFW 是两层，两边都要放行。
 
 ## 四、配置步骤
@@ -63,12 +70,14 @@ Match User relayuser
 
 ```bash
 # gost v2 发布资产名是 gost_<版本>_linux_amd64.tar.gz
+# 上游优先用 SS（加密）；-F=ss://method:password@host:port
 gost -L=redirect://127.0.0.1:22345 \
-     -F=socks5://<美国SOCKS5账号>:<美国SOCKS5密码>@<美国出口IP>:28443
+     -F=ss://chacha20-ietf-poly1305:<美国SS密码>@<美国出口IP>:34567
 ```
 
 - `redirect://` 会读 `SO_ORIGINAL_DST`，保留浏览器真正想访问的目标；
-- `-F socks5://...` 把连接从美国发出去；
+- `-F ss://...` 把连接从美国发出去，**韩国→美国这一段也是加密的**；
+- 如果只有明文 SOCKS5 可用（`-F socks5://user:pass@<美国出口IP>:28443`），要清楚这一段在公网是明文：SOCKS5 凭据、目标域名可见，且可被篡改（HTTPS 内容仍受 TLS 保护）；能换 SS 就换。
 - 用 systemd 托管（`Restart=always`），进程以 root 运行（透明代理需要）。
 
 ### Step 4 · 按 UID 劫持（只影响这个账号）
@@ -123,7 +132,7 @@ forward-zone:
 
 - 中转机 UFW 放行 22（能用固定来源 IP 最好；家庭 IP 会变，可先放开 + 强密码 + fail2ban）；
 - 云厂商控制台的**安全组 / 轻量应用服务器防火墙**放行 22；
-- 出口服务器的 SOCKS5 端口要对中转 IP 放行；
+- 出口服务器的 **SS 端口（如 34567）** 要对中转 IP 放行；
 - **不要对浏览器代理端口使用 `ufw limit`**（见踩坑第 2 条）。
 
 ### Step 7 · AdsPower 环境配置
@@ -153,6 +162,7 @@ forward-zone:
 | AdsPower「检查代理」红字「连接测试失败」、启动页「代理失败」 | AdsPower 自身的 IP 检测接口 bug：日志里 `[CHECK_CLIENT_IP_DOMAIN] … Protocol "http:" not supported. Expected "https:"`，而服务器侧**零连接** | 无视红字，以环境内 `ipinfo` / 实际浏览为准；不要把服务器改坏去迎合它 |
 | 代理「时通时断」、浏览器偶发打不开 | 对代理端口用了 `ufw limit`：浏览器一开就是十几条并发，超过每 30 秒 6 条会被**静默 DROP**；`dmesg` 里有 `[UFW LIMIT BLOCK] SRC=<家宽> DPT=<端口>` | 改成 `ufw allow`；限速只用于 SSH 这类单连接场景 |
 | 明文 SOCKS5 直连：`ERR_CONNECTION_RESET` / 8 秒超时 | 跨境线路对非标端口的明文代理做间歇重置 | 换 **SSH 加密隧道**（或其它加密传输）；不要反复调参数 |
+| 中转→美国用了明文 SOCKS5 | 这一段不加密，SOCKS5 凭据/目标域名可见，可被篡改 | 把 `-F` 改成 `ss://method:password@美国:34567`；SOCKS5 只留在本机回环 |
 | 云服务器放行后，美国侧能连、家宽仍超时 | 云厂商安全组/防火墙与 UFW 是两层；境外到中转通 ≠ 家宽到中转通 | 控制台放行 + 家宽实测；不通就换端口/换线路 |
 | IP 美国、DNS 却是韩国/日本/中国 | DNS 在中转服务器本地解析，没有走美国 | unbound + `tcp-upstream` + 按 UID 劫持 DNS 进 gost |
 | WebRTC 检测出本地/中转 IP | 选了「代理 UDP / 真实」；SSH 带不了 UDP，浏览器回退直连 | WebRTC 选**禁用**；启动参数加 `--disable-quic` |
@@ -181,4 +191,4 @@ sudo userdel -r relayuser
 # 删除对应的 iptables 规则 / 关闭 22 放行
 ```
 
-AdsPower 里改回 `127.0.0.1:7897`（本机 Clash）或其它代理即可。美国出口的 SOCKS5 可以保留，不影响。
+AdsPower 里改回 `127.0.0.1:7897`（本机 Clash）或其它代理即可。美国出口的 SS（或 SOCKS5）可以保留，不影响。

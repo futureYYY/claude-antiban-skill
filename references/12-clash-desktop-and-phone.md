@@ -30,7 +30,7 @@ function main(config, profileName) {
     "dialer-proxy": "<日本节点的精确名字>"   // 链式的关键
   };
 
-  // 可选：韩国 SS 中继（服务端 gost -L=ss://... -F=socks5://美国:28443）
+  // 可选：韩国 SS 中继（服务端 gost -L=ss://... -F=ss://...@美国:34567，服务器间也加密）
   const KR_NODE = {
     name: "kr-relay",
     type: "ss",
@@ -103,6 +103,7 @@ function main(config, profileName) {
 | `dialer-proxy` 消失、链式变直连 | 点了界面「链式代理」按钮 / 编辑节点保存 | 回到 profile 脚本重写，别用 GUI 链式按钮 |
 | 出口 IP 对了但服务器看到家宽 | 实际是直连 | 看服务器 `ss -tn` 来源，不看出口 IP |
 | Clash 的 `kr-relay` 延迟时好时坏 | 明文/端口被跨境干扰（见 references/11） | 以 SSH 方案为主，KR SS 只作可选 |
+| 中转→美国那段还是明文 SOCKS5 | 服务端 `-F` 没换 | 改成 `-F=ss://method:password@美国:34567`（见 references/11） |
 | 某个本地端口挂了，浏览器静默直连 | 多代理端口并存 | `curl -x http://127.0.0.1:<端口> https://api.ipify.org` 验 |
 
 ## 二、手机 Clash Meta for Android（CMFA）
