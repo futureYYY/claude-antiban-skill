@@ -44,6 +44,11 @@
 | 关了 IPv6 仍有 `240e:` 地址 | 那是 IMS APN 分配的，供 VoLTE 用 | **不要动 IMS**，只看应用层 `curl -6` 是否为空 |
 | 「不开梯子就断网」没生效 | 部分 ROM 不执行 `always_on_vpn_lockdown` | 别依赖，改为封 App 后台 + 行为纪律 |
 | 重启后手机没网 | 客户端没被系统拉起（后台管理杀了） | 打开客户端点启动；去系统里给自启动权限 |
+| AdsPower 报「连接测试失败 / 启动页代理失败」 | 多为 AdsPower 自身检查接口 bug（`CHECK_CLIENT_IP_DOMAIN … Protocol "http:" not supported`），服务器侧零连接 | 无视红字，以环境内 `ipinfo` / 实际浏览为准；别为迎合它去改坏服务器 |
+| 代理「时通时断」、浏览器偶发打不开 | 对代理端口用了 `ufw limit`，浏览器并发超过 6 条/30 秒被静默 DROP（`dmesg` 有 `UFW LIMIT BLOCK`） | 改 `ufw allow`；限速只用于 SSH 这类单连接场景 |
+| 明文 SOCKS5 跨境报 `ERR_CONNECTION_RESET` / 8 秒超时 | 线路对非标端口的明文代理做间歇重置 | 换 **SSH 加密隧道**（或其它加密传输），不要反复调参数 |
+| 双服务器方案 IP 是美国、DNS 却是中转国 | DNS 在中转服务器本地解析，没走美国 | unbound `tcp-upstream` + 按 UID 劫持 DNS 进 gost（见 `references/11`） |
+| SSH 中继下 WebRTC 漏本地 IP | 选了「代理UDP / 真实」；SSH 带不了 UDP，浏览器回退直连 | WebRTC 选「禁用」，启动参数加 `--disable-quic` |
 
 ## 关于「证明没被封」
 

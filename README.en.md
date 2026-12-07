@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.01 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.07 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -28,7 +28,7 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 ```
 claude-antiban-2026/
 ├── SKILL.md                        Main manual: principles, phases, acceptance criteria
-├── 00-START-HERE.md                17-step script, follow in order
+├── 00-START-HERE.md                18-step script, follow in order
 ├── AGENTS.md                       Hard rules for AI agents
 ├── references/
 │   ├── 01-server-and-ip.md         Server selection & 5-point residential IP check
@@ -38,10 +38,12 @@ claude-antiban-2026/
 │   ├── 05-claude-code-remote.md    Claude Code on the server, used remotely
 │   ├── 06-redlines-and-lessons.md  What actually gets accounts banned
 │   ├── 07-agent-protocol.md        Four-part format for reporting blockers
-│   └── 09-mobile.md                Mobile device (optional)
-├── scripts/                        10 runnable scripts
-├── assets/qr/                      Donation & contact QR codes
-└── MANIFEST.sha256                 Integrity manifest (27 files)
+│   ├── 09-mobile.md                Mobile device (optional)
+│   ├── 10-quota-switching.md       Multi-account quota rotation (optional)
+│   └── 11-adspower-two-hop-relay.md  Two-server SSH relay for AdsPower (no local Clash)
+├── scripts/                        13 runnable scripts
+├── assets/                         QR codes (qr/) and proof screenshots (proof/)
+└── MANIFEST.sha256                 Integrity manifest (38 files)
 ```
 
 ---
@@ -66,6 +68,14 @@ Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner abov
 - Qoder: `~/.qoder/skills/claude-antiban-2026/`
 
 ---
+
+## Update 2026-12-07
+
+- New **two-server chain (Phase 12)**: AdsPower connects to a relay server (Korea/Hong Kong/Japan) via **SSH**; the relay transparently forwards the dedicated account's traffic to the US exit, so **no local Clash is needed**
+- DNS is also sent from the US via unbound `tcp-upstream`, avoiding "US IP but relay-country DNS"
+- Acceptance: US exit IP, all-US DNS, no WebRTC candidates (disabled + `--disable-quic`), and the US server only sees the relay IP
+- Pitfalls: AdsPower's own checker false failures, `ufw limit` silently dropping browser concurrency, plain SOCKS5 resets across borders, cloud firewall vs UFW being two layers
+- See `references/11-adspower-two-hop-relay.md`
 
 ## Update 2026-11-24
 

@@ -514,6 +514,34 @@ ssh -p <SSH端口> root@<IP> "claude-safe -p 'Reply with exactly: OK'"
 
 ---
 
+### Step 18 · AdsPower 双服务器链式（可选，约 60 分钟）
+
+**什么时候做**：AdsPower 要固定美国出口，但本机**不想常驻 Clash**；手里正好有一台国内可达的中转服务器（韩国/香港/日本，家宽 22 端口实测能直连）+ 一台美国出口服务器。
+
+**一句话原理**：AdsPower 只连中转的 **SSH**；中转按专用账号 UID 把 TCP **透明转发**到美国 gost；DNS 用 unbound 也从美国发出。
+
+**完成判据**（四条全过）：
+
+1. 环境内 `ipinfo.io` 出口 = 美国出口 IP
+2. DNS 检测全部是**美国**解析器（无中转国、无中国）
+3. WebRTC 无候选（设置「禁用」+ 启动参数 `--disable-quic`）
+4. 美国出口服务器只见中转 IP，不见家宽
+
+**最容易卡的三处**：
+
+| 现象 | 原因 |
+|---|---|
+| AdsPower 红字「连接测试失败 / 启动页代理失败」 | 多为 AdsPower 自身检查接口 bug（服务器侧零连接），以环境内 `ipinfo` 为准 |
+| 代理时通时断、偶发打不开 | 对代理端口用了 `ufw limit`，浏览器并发被静默丢弃 → 改 `ufw allow` |
+| 明文 SOCKS5 直连报 `ERR_CONNECTION_RESET` | 跨境线路对明文代理间歇重置 → 换 **SSH 加密隧道** |
+
+**代价**：中转服务器会记录家宽 IP（SSH 登录日志）；美国出口服务器不会。
+
+**多久**：60 分钟
+**细节**：`references/11-adspower-two-hop-relay.md`
+
+---
+
 ## 每次用 Claude Code 之前，先过这三条
 
 **不是可选项。** 漏一条不会有任何报错，只会悄悄把真实 IP 写进服务器日志。
@@ -584,6 +612,11 @@ ssh <alias> "claude-safe -p 'Reply with exactly: OK'"
 | 手机重启后没网 / 或有网也能上 | 断网锁定不可靠，见 `references/09` 第 6 节 |
 | 检测页说「系统时区 ≠ IP 时区」 | 时区别用「基于 IP」，改自定义 `America/Los_Angeles`，见 `references/03` |
 | 指纹浏览器显示「无定位」 | 地理位置选了自定义但经纬度空，退回「基于 IP」或填真实坐标 |
+| AdsPower 报「检查代理失败 / 启动页代理失败」 | 多为 AdsPower 自身检查接口 bug，以环境内 `ipinfo` 为准，见 `references/11` |
+| 代理时通时断 / 浏览器偶发打不开 | 代理端口用了 `ufw limit`，浏览器并发被丢，改 `ufw allow`，见 `references/11` |
+| 明文 SOCKS5 直连报 `ERR_CONNECTION_RESET` | 跨境线路间歇重置，换 SSH 加密隧道，见 `references/11` |
+| SSH 代理下 WebRTC 漏 IP | WebRTC 改「禁用」，启动参数加 `--disable-quic`，见 `references/11` |
+| 双服务器方案 DNS 落中转国 | 用 unbound + 按 UID 劫持，把 DNS 从美国发出，见 `references/11` |
 | `claude: command not found` | `ln -sf /root/.local/bin/claude /usr/local/bin/claude` |
 
 完整 16 条在 `references/06-redlines-and-lessons.md`。

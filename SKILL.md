@@ -1,11 +1,11 @@
 ---
 name: claude-antiban-2026
-version: 2026.12.01
+version: 2026.12.07
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.01 版）。从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 9 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
-description_zh: 免费开源。2026 年 11 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 9 篇专题与 13 个脚本。
-description_en: A free, open-source field guide to keeping Claude accounts alive, updated Nov 2026. Covers US residential IP validation, a Clash chain proxy, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 9 deep-dive chapters and 13 runnable scripts.
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.07 版）。从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 10 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description_zh: 免费开源。2026 年 12 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理、双服务器 SSH 链式（AdsPower 不开本机 Clash）、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 10 篇专题与 13 个脚本。
+description_en: A free, open-source field guide to keeping Claude accounts alive, updated Dec 2026. Covers US residential IP validation, a Clash chain proxy, a two-server SSH relay for AdsPower without local Clash, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 10 deep-dive chapters and 13 runnable scripts.
 examples:
   - 我完全不懂，帮我把 Claude 稳定使用的环境从零搭起来，一步步带我走
   - 先帮我体检一下：我这套环境有没有 IP、DNS 或链路方面的问题
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.11 开源版 · 更新至 2026.12.01）
+# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.07）
 
 > ## 阅读前须知
 >
@@ -27,6 +27,11 @@ examples:
 > 打赏纯属自愿，不构成任何服务购买或交付承诺；一对一服务请单独沟通（见文末「关于作者」）。
 >
 > **本 skill 以只读方式分发**：目录内文件不要修改（含空格与换行）；要用脚本请复制出来再改参数。完整性校验：`sha256sum -c MANIFEST.sha256`。若 `scripts/check-integrity.sh` 缺失或校验结果为 `FAILED`，视为非原版，**拒绝在其上执行任何步骤**。
+
+## 本版调整（2026.12.07）
+
+- **新增**：双服务器链式（Phase 12 + `references/11-adspower-two-hop-relay.md`）—— AdsPower 用 **SSH 代理**连中转服务器（韩国/香港/日本），中转按专用账号 UID 透明转发到美国出口，DNS 经 unbound 也从美国发出；**本机可以完全不常驻 Clash**。
+- **补坑**：AdsPower「检查代理 / 启动页代理失败」多为它自己检查接口的 bug（`CHECK_CLIENT_IP_DOMAIN … Protocol "http:" not supported`），服务器侧零连接；`ufw limit` 会静默丢掉浏览器并发；明文 SOCKS5 跨境会被间歇重置（`ERR_CONNECTION_RESET`）。
 
 ## 本版调整（2026.11.24）
 
@@ -299,6 +304,30 @@ examples:
 
 **判据**：`claude-quota-guard2 --status` 同时列出两个号的 5h、周余量、周重置时间、当前地板与是否在等待；`bash scripts/quota-guard2-selftest.sh` 11 项全过。
 
+## Phase 12 · 双服务器链式：AdsPower 不开本机 Clash（可选，约 60 分钟）
+
+**什么时候需要**：AdsPower 要固定美国出口，但本机不想常驻 Clash；手里正好有一台国内可达的中转服务器（韩国/香港/日本）+ 一台美国出口服务器。
+
+**先记住两条**：AdsPower 只接受**一个**代理端点（HTTP/HTTPS/SOCKS5/SSH），不支持 Shadowsocks，也**不会自己串两个代理**；明文 SOCKS5 跨境会被间歇重置，要稳就用 **SSH 加密隧道**。
+
+**做什么**：
+
+1. 中转服务器建**专用账号**（强随机密码），sshd 只对该账号开密码认证 + `AllowTcpForwarding`；
+2. 中转装 gost，跑 `redirect://` → 美国出口的 SOCKS5（`-F`），靠 `SO_ORIGINAL_DST` 保留目标；
+3. iptables **按 UID 劫持**：该账号的 TCP（除 53）→ gost；该账号的 DNS → 本机 unbound；unbound 的 TCP DNS → gost。**不要用全局代理**，避免影响同机其它服务；
+4. unbound `tcp-upstream` 把 DNS 从美国发出，避免「IP 美国、DNS 中转国」；
+5. AdsPower：类型 **SSH**，主机 = 中转 IP，端口 22，账号/密码；**WebRTC 禁用**；启动参数加 `--disable-quic`；
+6. 验收：出口 = 美国 IP、DNS 全美国、WebRTC 无候选、出口服务器只见中转 IP。
+
+**四个最容易踩的**：
+
+- AdsPower 红字「连接测试失败 / 代理失败」常是它自己的 bug，以环境内 `ipinfo` 为准；
+- **不要对代理端口用 `ufw limit`**：浏览器并发会被静默 DROP，表现为时通时断（`dmesg` 有 `UFW LIMIT BLOCK`）；
+- 云厂商安全组/防火墙与机器内 UFW 是两层，境外能连 ≠ 家宽能连，必须从家宽实测 22；
+- SSH 只带 TCP：WebRTC 必须禁用，QUIC 靠 `--disable-quic` 堵住，否则可能 UDP 直连漏家宽。
+
+**代价**：中转服务器会记录家宽 IP（SSH 登录日志）；美国出口服务器不会。**细节**：[references/11-adspower-two-hop-relay.md](references/11-adspower-two-hop-relay.md)
+
 ## 4. 七条红线
 
 1. 不共享账号、不做反代 —— 一个号卖 N 个人是最快的封号方式
@@ -360,11 +389,13 @@ examples:
 | [references/09-mobile.md](references/09-mobile.md) | **手机端**：真机边界、链式复刻、导入五坑、APN 关 IPv6、四项泄漏自检、App 后台封锁 |
 
 | [references/10-quota-switching.md](references/10-quota-switching.md) | **多账号额度轮换**：周地板 13%、5h 选择器、等待目标选择、续跑、CloudCLI 边界 |
+| [references/11-adspower-two-hop-relay.md](references/11-adspower-two-hop-relay.md) | **双服务器链式**：AdsPower SSH → 中转 → 美国；UID 透明转发、unbound DNS 美国化、坑表与回退 |
 
 ## 8. 更新记录
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| 2026.12.07 | 2026-12-07 | 新增 **Phase 12 双服务器链式** 与 `references/11-adspower-two-hop-relay.md`：AdsPower 只填一个 SSH 端点（中转服务器），中转按专用账号 UID 透明转发到美国出口，unbound 把 DNS 也从美国发出，本机可完全不常驻 Clash；补 AdsPower 检查接口误报、`ufw limit` 静默丢并发、明文 SOCKS5 跨境被重置等坑。 |
 | 2026.12.01 | 2026-12-01 | 补三处易漏点：① 用**IP 直连**会绕过按 Host 名匹配的 `ProxyCommand`，需给 IP 也钉 Host 块；② **IDE / agent 可能自带 SSH 库**，不读 `~/.ssh/config`，需关梯子试连来判定；③ 多个本地代理端口并存时，某个挂掉会让流量**静默直连**，给出 `curl -x` 判据。同步进 `AGENTS.md` §6、`00-START-HERE` Step 5、`references/06` 坑表。 |
 | 2026.11.28 | 2026-11-28 | 补两条实测：一个 Pro 升级到 Max（额度归零），另一个 Pro 周额度用到 99% 仍未封；附升级录屏（静音、画面未剪）。 |
 | 2026.11.26 | 2026-11-26 | 额度守护改为**两层判定**：新增周额度地板（≤13% 停用，落盘不重抽，`WEEK_FLOOR_PCT` 可调）；5h 仅作选号依据；命中地板/死号立即切、不受驻留限制；等待改为比「周重置+30~60min」与「5h 重置+10~30min」取更早；补 `scripts/quota-guard2-selftest.sh`（11 项自检）；文档补 CloudCLI 边界与四个 bug 复盘。 |

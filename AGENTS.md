@@ -10,10 +10,10 @@
 ## 1. 阅读顺序（别乱跳）
 
 1. **本文件** —— 硬规则、禁止动作、完成定义
-2. **`00-START-HERE.md`** —— 17 步剧本，按它执行
+2. **`00-START-HERE.md`** —— 18 步剧本，按它执行
 3. **`references/07-agent-protocol.md`** —— 卡住时怎么向你回报（四段式）、谁做哪一档
 4. **`references/01~06`** —— 做到哪一步查哪一节
-   **（配了手机端就加 `references/09-mobile.md`）**
+   **（配了手机端就加 `references/09-mobile.md`；配了双服务器链式就加 `references/11-adspower-two-hop-relay.md`）**
 5. **`SKILL.md`** —— 只在需要判断原理时看，不要当流程用
 
 ---
@@ -58,6 +58,7 @@ bash scripts/check-integrity.sh
 | Phase 8 远程 Claude Code | Step 5 → 15 → 16 |
 | Phase 9 日常自查 | 每周一次，不属于搭建流程 |
 | Phase 10 手机端（可选） | Step 17 |
+| Phase 12 双服务器链式（可选） | Step 18 |
 
 **执行时一律以 `00-START-HERE.md` 的 Step 编号为准。**
 
@@ -187,6 +188,10 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 | 手机删配置后突然断网 | 删到了正在运行的那份，重新激活剩下的 |
 | 手机 WebRTC 出现公网地址 | 节点缺 `udp: true`；补上后仍只有 `172.19.x` 属正常（回程受限，不影响安全） |
 | 重启手机后「不开梯子也能上网」 | 断网锁定的两个 global 值在部分 ROM 不执行，别依赖它 |
+| AdsPower 红字「连接测试失败 / 启动页代理失败」 | 先看服务器侧有没有连接：零连接多半是 AdsPower 自身检查接口 bug，以环境内 `ipinfo` 为准（`references/11`） |
+| 双服务器代理时通时断 | 代理端口是否用了 `ufw limit`（浏览器并发被静默丢，`dmesg` 有 `UFW LIMIT BLOCK`），改 `ufw allow` |
+| 明文 SOCKS5 直连报 `ERR_CONNECTION_RESET` / 8 秒超时 | 跨境线路重置明文代理，换 SSH 加密隧道，不要反复调参数 |
+| 双服务器方案 IP 美国、DNS 却是中转国 | DNS 没劫持进美国，按 `references/11` 用 unbound + 按 UID 劫持 |
 
 ---
 
@@ -225,6 +230,9 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 | 依赖「不开梯子就断网」 | 安卓上该设置不可靠，实测重启后照常上网 |
 | 不开梯子时点开 Claude App / 浏览器访问 claude.ai | 前台数据放行，会立刻用本地 IP 发请求（带 token / cookie） |
 | 删手机端配置前不确认哪份在跑 | 删到运行中的那份会直接断网 |
+| 对浏览器代理端口用 `ufw limit` | 浏览器一开就是十几条并发，会被静默 DROP，表现为「代理时通时断」 |
+| 双服务器方案里用 root 会话做 UID 劫持 | `--uid-owner` 无法区分 root 流量，必须用普通专用账号 |
+| SSH 中继方案里把 WebRTC 设为「代理UDP / 真实」 | SSH 带不了 UDP，可能回退直连、漏家宽 IP；必须禁用 |
 
 ---
 
@@ -248,6 +256,13 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 - [ ] 手机 `curl -6` 返回空
 - [ ] 手机 WebRTC 只出现 `172.19.x` 等私有地址
 - [ ] App 后台数据 / 后台活动已限制（不开梯子时）
+
+**如果还配了双服务器链式（AdsPower 不开本机 Clash）**，另加四条（见 `references/11-adspower-two-hop-relay.md`）：
+
+- [ ] 环境内出口 IP = 美国出口服务器 IP
+- [ ] DNS 检测全部为美国解析器（无中转国）
+- [ ] WebRTC 无候选（禁用 + `--disable-quic`）
+- [ ] 美国出口服务器只见中转 IP，`auth.log` 里没有家宽 IP
 
 **最后给用户一份交付说明**：服务器别名、日常怎么用（`ssh <alias> "claude-safe -p '...'"`）、每周怎么自查、出了问题看哪一节。不要只回一句「配好了」。
 

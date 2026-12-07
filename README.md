@@ -2,7 +2,7 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.12.01 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.07 ｜ 许可：MIT ｜ 作者：future
 
 一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
@@ -39,7 +39,7 @@
 ```
 claude-antiban-2026/
 ├── SKILL.md                        主手册：原理、阶段划分、判据
-├── 00-START-HERE.md                17 步剧本，照着做即可
+├── 00-START-HERE.md                18 步剧本，照着做即可
 ├── AGENTS.md                       交给 AI agent 的硬规则与完成定义
 ├── references/
 │   ├── 01-server-and-ip.md         服务器选型与住宅 IP 五项验收
@@ -49,8 +49,10 @@ claude-antiban-2026/
 │   ├── 05-claude-code-remote.md    Claude Code 只装服务器、本机远程用
 │   ├── 06-redlines-and-lessons.md  真正会封号的行为
 │   ├── 07-agent-protocol.md        卡住时怎么向你回报（四段式）
-│   └── 09-mobile.md                手机端（可选）
-├── scripts/                        10 个可直接运行的脚本
+│   ├── 09-mobile.md                手机端（可选）
+│   ├── 10-quota-switching.md       多账号额度轮换（可选）
+│   └── 11-adspower-two-hop-relay.md  双服务器链式：AdsPower 不开本机 Clash（可选）
+├── scripts/                        13 个可直接运行的脚本
 │   ├── check-ip-quality.sh         IP 质量五项检测
 │   ├── check-chain.sh              验证流量真的走了中转
 │   ├── check-dns-leak.sh           DNS 泄漏检测
@@ -59,9 +61,11 @@ claude-antiban-2026/
 │   ├── ssh-guard.sh                连服务器前的硬闸门
 │   ├── ensure-ssh-proxy.sh         给 SSH 钉上代理
 │   ├── weekly-check.sh             每周自查
+│   ├── quota-guard2.sh             多账号额度守护
+│   ├── quota-guard2-selftest.sh    额度守护自检
 │   ├── claude-safe                 远程跑 Claude Code
 │   └── cc
-└── assets/qr/                      打赏与联系方式二维码
+└── assets/                         二维码（qr/）与实拍证据（proof/）
 ```
 
 ---
@@ -90,6 +94,14 @@ agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 17 执行
 - Qoder：`~/.qoder/skills/claude-antiban-2026/`
 
 ---
+
+## 2026-12-07 更新
+
+- 新增 **双服务器链式（Phase 12）**：AdsPower 用 **SSH 代理**连中转服务器（韩国/香港/日本），中转按专用账号 UID 透明转发到美国出口，**本机可以完全不常驻 Clash**
+- 中转上的 DNS 用 unbound `tcp-upstream` 也走美国，避免「IP 美国、DNS 中转国」
+- 验收：出口美国、DNS 全美国、WebRTC 无候选（禁用 + `--disable-quic`）、出口服务器只见中转 IP
+- 踩坑记录：AdsPower 检查接口误报、`ufw limit` 静默丢并发、明文 SOCKS5 跨境被重置、云安全组与 UFW 两层
+- 详见 `references/11-adspower-two-hop-relay.md`
 
 ## 2026-11-24 更新
 
