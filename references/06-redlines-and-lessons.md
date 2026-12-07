@@ -49,10 +49,14 @@
 | 明文 SOCKS5 跨境报 `ERR_CONNECTION_RESET` / 8 秒超时 | 线路对非标端口的明文代理做间歇重置 | 换 **SSH 加密隧道**（或其它加密传输），不要反复调参数 |
 | 双服务器方案 IP 是美国、DNS 却是中转国 | DNS 在中转服务器本地解析，没走美国 | unbound `tcp-upstream` + 按 UID 劫持 DNS 进 gost（见 `references/11`） |
 | SSH 中继下 WebRTC 漏本地 IP | 选了「代理UDP / 真实」；SSH 带不了 UDP，浏览器回退直连 | WebRTC 选「禁用」，启动参数加 `--disable-quic` |
-| 服务器之间用明文 SOCKS5 上游 | 只加密了到家/落地，没加密跳板→出口这一段 | 改 `-F=ss://method:password@出口:34567`；SOCKS5 只留在本机回环 |
+| 服务器之间用明文 SOCKS5 上游 | 只加密了到家/落地，没加密跳板→出口这一段 | 改 `-F=ss://method:password@出口:34567`；中转上不要监听 SOCKS（浏览器用 SSH -D，见 `references/11` 五之二） |
 | 手机两张配置都显示「已激活」、分不清 | 两张卡同名，界面文案不区分 | 按「N 分钟前/近期」点最新那张；验活看代理页节点名/出口 IP |
 | 手机导入后仍走旧节点 | 只导入没激活，或改动停在「未保存」 | 属性页「保存」，再点最新卡激活；导入前先停 VPN |
 | 改了桌面节点但重启后又被覆盖 | 改的是生成物 `clash-verge.yaml` | 改 profile 脚本；`clash-verge.yaml` 会被重新生成 |
+| 中转上开 `127.0.0.1:1080` 给浏览器用 | 回环虽不对外，但同机任意账号可白嫖美国出口；口令在 unit/`ps` 可见；DNS 仍在中转解析 | 改 `ssh -N -f` + `nologin` 用户 + iptables UID 重定向，机器上无 SOCKS 监听（`references/11` 五之二） |
+| `ssh -o ClearAllForwardings=yes -D ...` 端口没监听 | 该选项会把命令行的 `-D` 也一起清掉 | 去掉它；要忽略配置改用 `-F /dev/null` |
+| 1080/1081 已有监听，curl 却返回美国 IP | 端口上是 Clash/mihomo 等旧代理，不是新隧道 | `netstat -ano` / `Get-NetTCPConnection` 认进程；换空闲端口先验 |
+| 改完 `~/.ssh/config` 后 `Could not resolve hostname` / `Load key ... Permission denied` | 文件被写成空 DACL（Windows 上所有访问被拒） | `MSYS_NO_PATHCONV=1 icacls <文件> /reset`；私钥同样处理 |
 
 ## 关于「证明没被封」
 

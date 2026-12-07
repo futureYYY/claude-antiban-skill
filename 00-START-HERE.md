@@ -514,30 +514,41 @@ ssh -p <SSH端口> root@<IP> "claude-safe -p 'Reply with exactly: OK'"
 
 ---
 
-### Step 18 · AdsPower 双服务器链式（可选，约 60 分钟）
+### Step 18 · AdsPower 双服务器链式 + 浏览器 SSH -D 跳板（可选，约 70 分钟）
 
 **什么时候做**：AdsPower 要固定美国出口，但本机**不想常驻 Clash**；手里正好有一台国内可达的中转服务器（韩国/香港/日本，家宽 22 端口实测能直连）+ 一台美国出口服务器。
 
 **一句话原理**：AdsPower 只连中转的 **SSH**；中转按专用账号 UID 把 TCP **透明转发**到美国 gost；DNS 用 unbound 也从美国发出。
 
-**完成判据**（四条全过）：
+**完成判据**（五条全过）：
 
 1. 环境内 `ipinfo.io` 出口 = 美国出口 IP
 2. DNS 检测全部是**美国**解析器（无中转国、无中国）
 3. WebRTC 无候选（设置「禁用」+ 启动参数 `--disable-quic`）
 4. 美国出口服务器只见中转 IP，不见家宽
+5. 浏览器跳板：本机 1080 出口 = 美国，且中转 `ss -lntp` 没有 1080 监听
 
-**最容易卡的三处**：
+**浏览器不开 Clash（SSH -D 跳板）**：
+
+1. 中转建 `webjump`：`sudo useradd -m -U -s /usr/sbin/nologin webjump`，`authorized_keys` 用 `restrict,port-forwarding`；
+2. 本机 `~/.ssh/config` 加 `DynamicForward 127.0.0.1:1080` + `ExitOnForwardFailure yes`；
+3. 启动 `ssh -N -f <别名>`，浏览器 SOCKS5 填 `127.0.0.1:1080`；
+4. 中转按 UID 把 `webjump` 的 TCP/DNS 重定向进同一条 SS 链；**中转上不要再开 SOCKS 监听**；
+5. 验收：`curl --socks5-hostname 127.0.0.1:1080 https://api.ipify.org` = 美国；`ssh <别名> id` 被拒（nologin）；中转无 1080；DNS 计数命中。
+
+**最容易卡的五处**：
 
 | 现象 | 原因 |
 |---|---|
 | AdsPower 红字「连接测试失败 / 启动页代理失败」 | 多为 AdsPower 自身检查接口 bug（服务器侧零连接），以环境内 `ipinfo` 为准 |
 | 代理时通时断、偶发打不开 | 对代理端口用了 `ufw limit`，浏览器并发被静默丢弃 → 改 `ufw allow` |
 | 明文 SOCKS5 直连报 `ERR_CONNECTION_RESET` | 跨境线路对明文代理间歇重置 → 换 **SSH 加密隧道** |
+| `ssh -o ClearAllForwardings=yes -D ...` 没监听 | 该选项会把命令行的 `-D` 一起清掉 → 去掉它 |
+| 1080 已有监听、curl 却返回美国 IP | 端口上是 Clash/mihomo 等旧代理 → 先认进程，再换空闲端口验 |
 
 **代价**：中转服务器会记录家宽 IP（SSH 登录日志）；美国出口服务器不会。
 
-**多久**：60 分钟
+**多久**：70 分钟
 **细节**：`references/11-adspower-two-hop-relay.md`
 
 ---

@@ -42,7 +42,7 @@
 | 15 装 Claude Code | 全程 ssh | 只有浏览器授权那一下是 B 档 |
 | 16 验收 | `claude-safe -p` | 直接执行 |
 | 17 手机端（可选） | 导入链式配置、系统对齐、封 App 后台 | 见 `references/09-mobile.md`；**导入前必须先停 VPN** |
-| 18 双服务器链式（可选） | 中转建专用账号、gost redirect、按 UID 劫持、unbound DNS、AdsPower 填 SSH | 见 `references/11-adspower-two-hop-relay.md`；**必须家宽实测中转 22 端口** |
+| 18 双服务器链式/浏览器跳板（可选） | 中转建专用账号（AdsPower 密码 / 浏览器 `webjump` 无 shell）、gost redirect、按 UID 劫持、unbound DNS；AdsPower 填 SSH 或 PC 用 `ssh -N -f` | 见 `references/11-adspower-two-hop-relay.md`；**必须家宽实测中转 22 端口** |
 | 19 桌面/手机 Clash 对照（参考） | 按 profile 脚本注入节点；手机按最新卡激活 | 见 `references/12-clash-desktop-and-phone.md` |
 
 ### B 档 · 你做完，用户点一下
@@ -171,7 +171,7 @@ rules:
 | Step 9 之后 | `check-chain.sh` 来源全是中间节点 | 开始注册账号 |
 | Step 10 之后 | ECS 子网 = 出口网段 | 开始注册账号 |
 | Step 15 之后 | `claude-safe -p ...` 返回 `OK` | 说「配好了」 |
-| Step 18 之后 | 环境内 ipinfo=美国、DNS 全美国、WebRTC 无候选、出口服务器无家宽 IP | 宣告双服务器链式完成 |
+| Step 18 之后 | 环境内 ipinfo=美国、DNS 全美国、WebRTC 无候选、出口服务器无家宽 IP；浏览器跳板另验 1080 出口=美国、`webjump` 无 shell、中转无 1080 监听 | 宣告双服务器链式完成 |
 | Step 19 之后 | 桌面/手机出口=美国、DNS 全美国、手机 WebRTC 无泄露、激活的是最新卡 | 宣告 Clash 配置对照完成 |
 
 任何一步你说不出实测输出，就写「判断不了」，不要用「应该没问题」代替。
@@ -187,6 +187,7 @@ rules:
 | 「Clash 我重启了」 | 服务器侧 `check-chain.sh <SS端口>` |
 | 「DNS 改好了」 | `check-dns-leak.sh` |
 | 「AdsPower 建好了」 | 有浏览器工具就自己驱动看 BrowserScan；没有就让用户发截图 |
+| 「浏览器跳板好了」 | PC `curl --socks5-hostname 127.0.0.1:1080 https://api.ipify.org`=美国；中转 `ss -lntp` 无 1080；`ssh <别名> id` 被 nologin 拒 |
 | 「Claude Code 登好了」 | `ssh <alias> "claude-safe -p 'Reply with exactly: OK'"` |
 
 **别把"让用户去点开某个页面念结果"当成自己的验收** —— 能自己跑的命令一律自己跑。

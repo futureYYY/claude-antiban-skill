@@ -11,7 +11,9 @@
 Clash Verge（global 模式）
   ├─ 日本机场入口（SS，订阅自带，名字必须逐字精确）
   │     └─ 美国出口节点：type ss + dialer-proxy = "日本节点精确名"
-  └─ （可选）KR 中转节点：type ss → 韩国 gost（服务端 -F 转发到美国，见 references/11）
+  ├─ （可选）KR 中转节点：type ss → 韩国 gost（服务端 -F 转发到美国，见 references/11）
+  └─ （可选）不开 Clash 的桌面浏览器：ssh -N -f relay-webjump
+        └─ 本机 127.0.0.1:1080（SOCKS 在 SSH 内）→ 中转按 UID 重定向进同一条 SS 链（见 references/11 五之二）
 ```
 
 ### 2. 节点是在 profile 脚本里注入的（不是手改 clash-verge.yaml）
@@ -105,6 +107,8 @@ function main(config, profileName) {
 | Clash 的 `kr-relay` 延迟时好时坏 | 明文/端口被跨境干扰（见 references/11） | 以 SSH 方案为主，KR SS 只作可选 |
 | 中转→美国那段还是明文 SOCKS5 | 服务端 `-F` 没换 | 改成 `-F=ss://method:password@美国:34567`（见 references/11） |
 | 某个本地端口挂了，浏览器静默直连 | 多代理端口并存 | `curl -x http://127.0.0.1:<端口> https://api.ipify.org` 验 |
+| `ssh -o ClearAllForwardings=yes -D ...` 没监听 | 该选项会把命令行的 `-D` 一起清掉 | 去掉它；忽略配置用 `-F /dev/null` |
+| 1080 已有监听，curl 却返回美国 IP | 端口上是 Clash/mihomo 等旧代理，不是新隧道 | 先 `Get-NetTCPConnection -LocalPort 1080` 认进程，再换空闲端口验证 |
 
 ## 二、手机 Clash Meta for Android（CMFA）
 
@@ -210,6 +214,7 @@ adb shell "am start -a android.intent.action.VIEW -d 'clash://install-config?url
 | 场景 | 用它 | 说明 |
 |---|---|---|
 | 桌面日常浏览 / Claude 网页 | 桌面 Clash（日本→美国） | 最稳，DNS 全美国 |
+| 桌面浏览器不开 Clash（临时环境） | `ssh -N -f relay-webjump` + 浏览器 SOCKS5 `127.0.0.1:1080` | 中转无 SOCKS 监听，密钥认证，DNS 走美国（见 references/11 五之二） |
 | 手机日常 / Claude App | 手机 CMFA（日本→美国，或 KR SS） | 出门优先日本那张 |
 | AdsPower 指纹环境 | SSH → 韩国 → 美国（见 references/11） | 不用 Clash，出口美国，美国服务器只见中转 IP |
 | KR SS 节点 | 可选/测速 | 端口时通时断，不作为唯一链路 |

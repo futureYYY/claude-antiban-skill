@@ -13,7 +13,7 @@
 2. **`00-START-HERE.md`** —— 19 步剧本，按它执行
 3. **`references/07-agent-protocol.md`** —— 卡住时怎么向你回报（四段式）、谁做哪一档
 4. **`references/01~06`** —— 做到哪一步查哪一节
-   **（配了手机端就加 `references/09-mobile.md`；配了双服务器链式就加 `references/11-adspower-two-hop-relay.md`；要对照桌面/手机 Clash 现状就加 `references/12-clash-desktop-and-phone.md`）**
+   **（配了手机端就加 `references/09-mobile.md`；配了双服务器链式/浏览器 SSH -D 跳板就加 `references/11-adspower-two-hop-relay.md`；要对照桌面/手机 Clash 现状就加 `references/12-clash-desktop-and-phone.md`）**
 5. **`SKILL.md`** —— 只在需要判断原理时看，不要当流程用
 
 ---
@@ -58,7 +58,7 @@ bash scripts/check-integrity.sh
 | Phase 8 远程 Claude Code | Step 5 → 15 → 16 |
 | Phase 9 日常自查 | 每周一次，不属于搭建流程 |
 | Phase 10 手机端（可选） | Step 17 |
-| Phase 12 双服务器链式（可选） | Step 18 |
+| Phase 12 双服务器链式 + 浏览器 SSH -D 跳板（可选） | Step 18 |
 | Phase 13 桌面/手机 Clash 现状（参考） | Step 19 |
 
 **执行时一律以 `00-START-HERE.md` 的 Step 编号为准。**
@@ -196,6 +196,10 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 | 手机两张配置都显示「已激活」、分不清 | 按「N 分钟前/近期」点最新那张，验活看代理页节点名/出口 IP（`references/12`） |
 | 手机导入后仍走旧节点 | 保存后要点最新卡激活；导入前先停 VPN（`references/12`） |
 | 桌面/手机 KR 节点时通时断 | 跨境端口被干扰，主链路别依赖它（`references/11`、`12`） |
+| 浏览器跳板 1080 能通，但中转上没有 1080 监听 | 正常：监听在本机 SSH 客户端；要确认的是「中转无监听 + 出口美国」（`references/11` 五之二） |
+| `ssh -o ClearAllForwardings=yes -D ...` 没监听 | 该选项会把命令行的 `-D` 一起清掉；去掉它，或 `-F /dev/null` |
+| 1080 已有监听、curl 却返回美国 IP | 端口上是 Clash/mihomo 等旧代理；先认进程，再换空闲端口验 |
+| Windows 改 `~/.ssh/config` 后 `Could not resolve hostname` / `Load key ... Permission denied` | 文件被写成空 DACL；`MSYS_NO_PATHCONV=1 icacls <文件> /reset` |
 
 ---
 
@@ -239,6 +243,8 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 | SSH 中继方案里把 WebRTC 设为「代理UDP / 真实」 | SSH 带不了 UDP，可能回退直连、漏家宽 IP；必须禁用 |
 | 在手机 VPN 开着时导入配置 | App 拉配置的请求会被 `MATCH` 送进隧道，静默失败 |
 | 凭「已激活」字样判断手机哪张配置在跑 | 同名卡都显示「已激活」，要按「N 分钟前/近期」并验出口 IP |
+| 在中转服务器上开无认证 SOCKS 监听（包括 `127.0.0.1:1080`） | 同机任意账号可白嫖美国出口，口令在 unit/`ps` 可见；用 SSH -D + `nologin` 用户（`references/11` 五之二） |
+| 把 `ClearAllForwardings=yes` 和 `-D` / `DynamicForward` 一起用 | 会把 `-D` 一起清掉，端口根本不会监听 |
 
 ---
 
@@ -269,6 +275,13 @@ Qoder、Cursor、JetBrains 这类工具可能自带 SSH 库：
 - [ ] DNS 检测全部为美国解析器（无中转国）
 - [ ] WebRTC 无候选（禁用 + `--disable-quic`）
 - [ ] 美国出口服务器只见中转 IP，`auth.log` 里没有家宽 IP
+
+**如果还配了浏览器 SSH -D 跳板**，另加四条（见 `references/11` 五之二）：
+
+- [ ] `curl --socks5-hostname 127.0.0.1:1080 https://api.ipify.org` = 美国出口 IP
+- [ ] `ssh -o ClearAllForwardings=yes <别名> id` 返回 nologin（拿不到 shell）
+- [ ] 中转 `ss -lntp` 没有 1080 / 任何 SOCKS 监听
+- [ ] 发起一次新域名请求后，中转 `iptables -t nat -L OUTPUT -v -n` 里 `webjump` 的 TCP 与 UDP 53 计数都增加
 
 **如果配了桌面/手机 Clash**，另加四条（见 `references/12-clash-desktop-and-phone.md`）：
 

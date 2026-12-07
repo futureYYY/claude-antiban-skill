@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.08.1 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.08.2 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -28,7 +28,7 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 ```
 claude-antiban-2026/
 ├── SKILL.md                        Main manual: principles, phases, acceptance criteria
-├── 00-START-HERE.md                18-step script, follow in order
+├── 00-START-HERE.md                19-step script, follow in order
 ├── AGENTS.md                       Hard rules for AI agents
 ├── references/
 │   ├── 01-server-and-ip.md         Server selection & 5-point residential IP check
@@ -40,7 +40,7 @@ claude-antiban-2026/
 │   ├── 07-agent-protocol.md        Four-part format for reporting blockers
 │   ├── 09-mobile.md                Mobile device (optional)
 │   ├── 10-quota-switching.md       Multi-account quota rotation (optional)
-│   ├── 11-adspower-two-hop-relay.md  Two-server SSH relay for AdsPower (no local Clash)
+│   ├── 11-adspower-two-hop-relay.md  Two-server SSH relay: AdsPower + browser SSH -D jump host
 │   └── 12-clash-desktop-and-phone.md Desktop/phone Clash current setups (reference)
 ├── scripts/                        13 runnable scripts
 ├── assets/                         QR codes (qr/) and proof screenshots (proof/)
@@ -53,7 +53,7 @@ claude-antiban-2026/
 
 **Option 1 — hand it to an AI (recommended)**
 
-Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner above. The agent reads `AGENTS.md` first, then runs Steps 1→17 from `00-START-HERE.md`. You only show up for payments, SMS verification, ID documents, and UAC prompts.
+Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner above. The agent reads `AGENTS.md` first, then runs Steps 1→19 from `00-START-HERE.md`. You only show up for payments, SMS verification, ID documents, and UAC prompts.
 
 **In practice**: nothing is installed locally — a coding agent such as Qoder sends commands over SSH to the Claude instance running on the server.
 
@@ -72,11 +72,12 @@ Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner abov
 
 ## Update 2026-12-08
 
+- **2026.12.08.2 · tighter two-server setup**: no SOCKS listener on the relay; browsers use `ssh -N -f` with a `nologin` user `webjump` plus iptables UID redirects, and DNS also exits via the US. Key-only, no open SOCKS on the box; adds pitfalls for `ClearAllForwardings` swallowing `-D`, 1080/1081 being taken by Clash/mihomo, and empty Windows DACLs
 - New **desktop/phone Clash setups**: Clash Verge Rev injects nodes via a profile script (`dialer-proxy`, TUN exclusions, DNS); CMFA has two profiles (Japan→US chain / KR SS) with adb import
 - Phone acceptance: exit IP, all-US DNS, no WebRTC leaks, server-side source is the relay IP
 - Pitfalls: same-named profiles both show "active", imports that are never activated, editing generated `clash-verge.yaml`
-- **Choice**: use Shadowsocks (`-F=ss://…`) for all server-to-server / cross-border upstreams, never plaintext SOCKS5; keep SOCKS5 on loopback only
-- See `references/12-clash-desktop-and-phone.md`
+- **Choice**: use Shadowsocks (`-F=ss://…`) for all server-to-server / cross-border upstreams, never plaintext SOCKS5; do not run a SOCKS listener on the relay
+- See `references/12-clash-desktop-and-phone.md` and `references/11-adspower-two-hop-relay.md` §5b
 
 ## Update 2026-12-07
 

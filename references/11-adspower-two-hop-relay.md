@@ -31,7 +31,7 @@ AdsPower
 - SOCKS5 只转发、不加密：韩国→美国这一段在公网是明文，SOCKS5 账号密码、目标域名、流量特征都能被看见，理论上可被篡改；
 - 网站内容多是 HTTPS，账号密码不会因此被直接读走，但"代理凭据被嗅探 + 流量可被改写"仍是真实风险；
 - SS（Shadowsocks）对这一段做加密和认证，gost 用 `-F=ss://method:password@host:port` 即可；
-- 结论：**跨境段 / 服务器到服务器段一律用 SS；SOCKS5 只用于本机回环（如 `127.0.0.1:1080`）或可信内网**。
+- 结论：**跨境段 / 服务器到服务器段一律用 SS**。中转服务器上**不要监听 SOCKS**（包括 `127.0.0.1`）：浏览器不开 Clash 时改用 **SSH 动态转发**（`ssh -N -f` + `DynamicForward`），中转建 `nologin` 专用用户并按其 UID 重定向，见「五之二」。
 
 ## 三、前置条件（先实测，别假设）
 
@@ -162,7 +162,7 @@ forward-zone:
 | AdsPower「检查代理」红字「连接测试失败」、启动页「代理失败」 | AdsPower 自身的 IP 检测接口 bug：日志里 `[CHECK_CLIENT_IP_DOMAIN] … Protocol "http:" not supported. Expected "https:"`，而服务器侧**零连接** | 无视红字，以环境内 `ipinfo` / 实际浏览为准；不要把服务器改坏去迎合它 |
 | 代理「时通时断」、浏览器偶发打不开 | 对代理端口用了 `ufw limit`：浏览器一开就是十几条并发，超过每 30 秒 6 条会被**静默 DROP**；`dmesg` 里有 `[UFW LIMIT BLOCK] SRC=<家宽> DPT=<端口>` | 改成 `ufw allow`；限速只用于 SSH 这类单连接场景 |
 | 明文 SOCKS5 直连：`ERR_CONNECTION_RESET` / 8 秒超时 | 跨境线路对非标端口的明文代理做间歇重置 | 换 **SSH 加密隧道**（或其它加密传输）；不要反复调参数 |
-| 中转→美国用了明文 SOCKS5 | 这一段不加密，SOCKS5 凭据/目标域名可见，可被篡改 | 把 `-F` 改成 `ss://method:password@美国:34567`；SOCKS5 只留在本机回环 |
+| 中转→美国用了明文 SOCKS5 | 这一段不加密，SOCKS5 凭据/目标域名可见，可被篡改 | 把 `-F` 改成 `ss://method:password@美国:34567`；浏览器跳板改用 SSH -D（见五之二），不要在中转监听 SOCKS |
 | 云服务器放行后，美国侧能连、家宽仍超时 | 云厂商安全组/防火墙与 UFW 是两层；境外到中转通 ≠ 家宽到中转通 | 控制台放行 + 家宽实测；不通就换端口/换线路 |
 | IP 美国、DNS 却是韩国/日本/中国 | DNS 在中转服务器本地解析，没有走美国 | unbound + `tcp-upstream` + 按 UID 劫持 DNS 进 gost |
 | WebRTC 检测出本地/中转 IP | 选了「代理 UDP / 真实」；SSH 带不了 UDP，浏览器回退直连 | WebRTC 选**禁用**；启动参数加 `--disable-quic` |
@@ -170,6 +170,124 @@ forward-zone:
 | 配了按 UID 劫持却完全不生效 | 用 root 登录的会话；`--uid-owner` 无法区分 root 的流量 | 用普通专用账号登录；sshd 动态转发以该用户身份建连 |
 | 中转机是生产机，怕影响站点 | 全局代理/改默认路由会波及 80/443 | 只加专用账号、独立服务、按 UID 的规则；不动现有服务 |
 | 换密码/换端口后 AdsPower 连不上 | AdsPower 里存的是旧凭据 | 改密码后在 AdsPower 同步更新；凭据文件权限 600 |
+
+## 五之二、浏览器不开 Clash：SSH -D 跳板（无 SOCKS 监听）
+
+> 2026.12.08.2 补。适用于：电脑浏览器也要走「中转 → 美国」，但不想开 Clash，也不想在中转上开一个无认证的 SOCKS 监听。
+
+### 为什么不用「中转上跑 SOCKS5」
+
+- 即使只绑 `127.0.0.1:1080`，同机任何账号/进程都能把它当美国出口白嫖；
+- gost 的 SOCKS5 默认无认证，SS 密码还出现在 unit 文件和 `ps` 命令行里（同机用户可见）；
+- 该路径的 DNS 默认走中转本机解析（韩国/日本），会出现「IP 美国、DNS 中转国」。
+
+### 目标形态
+
+```
+浏览器 --SOCKS5 127.0.0.1:1080--> 本机 ssh 客户端
+   └─ SSH（22，密钥）--> 中转 sshd（用户 webjump）
+        ├─ iptables 按 UID --> gost redirect 22345 --SS--> 美国出口
+        └─ DNS 53 --> unbound 5353 --TCP/SS--> 美国
+```
+
+中转上**没有** SOCKS 监听；浏览器看到的 `127.0.0.1:1080` 是本机 SSH 客户端开的，明文不出本机。
+
+### Step 1 · 中转建专用用户（无 shell、无密码）
+
+```bash
+sudo useradd -m -U -s /usr/sbin/nologin webjump
+sudo passwd -l webjump
+sudo install -d -m 700 -o webjump -g webjump /home/webjump/.ssh
+```
+
+### Step 2 · 只允许端口转发的公钥
+
+本机生成专用密钥：
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_webjump -N '' -C webjump-jump
+```
+
+把公钥装到中转（`restrict` 关掉 shell/pty/agent/X11，`port-forwarding` 只放回转发）：
+
+```bash
+PUB="$(cat ~/.ssh/id_ed25519_webjump.pub)"
+ssh <中转别名> "echo 'restrict,port-forwarding ${PUB}' | sudo tee /home/webjump/.ssh/authorized_keys"
+ssh <中转别名> "sudo chown webjump:webjump /home/webjump/.ssh/authorized_keys && sudo chmod 600 /home/webjump/.ssh/authorized_keys"
+```
+
+### Step 3 · 按 UID 重定向（和 AdsPower 同一套 gost/unbound）
+
+沿用第四节的三条规则，把 `relayuser` 换成 `webjump`：
+
+```bash
+iptables -t nat -A OUTPUT -m owner --uid-owner webjump -p tcp ! --dport 53 \
+  -j REDIRECT --to-ports 22345
+iptables -t nat -A OUTPUT -m owner --uid-owner webjump -p udp --dport 53 \
+  -j REDIRECT --to-ports 5353
+iptables -t nat -A OUTPUT -m owner --uid-owner webjump -p tcp --dport 53 \
+  -j REDIRECT --to-ports 5353
+```
+
+同样放进 oneshot systemd 服务（`ExecStart` 幂等加、`ExecStop` 删）。`--uid-owner` 可以直接写用户名，重建用户后 UID 变了也不怕。
+
+### Step 4 · 本机 SSH 别名
+
+`~/.ssh/config`：
+
+```sshconfig
+Host relay-webjump
+    HostName <中转IP>
+    User webjump
+    IdentityFile ~/.ssh/id_ed25519_webjump
+    IdentitiesOnly yes
+    DynamicForward 127.0.0.1:1080
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30
+```
+
+启动：
+
+```bash
+ssh -N -f relay-webjump
+```
+
+浏览器代理填 **SOCKS5 / `127.0.0.1:1080`**（Chrome 启动参数 `--proxy-server="socks5://127.0.0.1:1080"`）。
+
+### Step 5 · 验收（缺一不可）
+
+```bash
+# 1) 出口 = 美国
+curl -s --socks5-hostname 127.0.0.1:1080 https://api.ipify.org
+
+# 2) webjump 拿不到 shell（-N 转发仍可用）
+ssh -o ClearAllForwardings=yes relay-webjump id
+# 期望：This account is currently not available.  exit=1
+
+# 3) 中转上没有 1080 监听
+ssh <中转别名> "sudo ss -lntp | grep ':1080' || echo none"
+
+# 4) DNS 规则命中（先发起一次新域名请求）
+ssh <中转别名> "sudo iptables -t nat -L OUTPUT -v -n | grep webjump"
+# TCP 22345 与 UDP 5353 的计数都应增加；unbound 的 TCP 53 → 22345 也应增加
+```
+
+### 坑
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `ssh -o ClearAllForwardings=yes -D ...` 没有监听 | `ClearAllForwardings` 会把命令行的 `-D` 一起清掉 | 不要和 `-D` / `DynamicForward` 同用；要忽略配置用 `-F /dev/null` |
+| 1080 已有监听，curl 却返回美国 IP | 端口上是 Clash/mihomo 等旧代理，不是新隧道 | `netstat -ano \| findstr :1080` / `Get-NetTCPConnection` 认进程；换空闲端口先验 |
+| 改完 `~/.ssh/config` 后 `Could not resolve hostname` / `Load key ... Permission denied` | 文件被写成空 DACL（Windows 上所有访问被拒） | `MSYS_NO_PATHCONV=1 icacls <文件> /reset`；私钥同样处理 |
+| `ssh -N -D` 能连但 `ssh webjump id` 报 nologin | 正常：`nologin` 只允许无 shell 的转发 | 不要为了 shell 改回 `/bin/bash`；转发不需要 shell |
+| 中转上 `ps` 仍能看到 SS 密码 | gost 进程命令行带 `-F=ss://…`，同机用户可读 | 单管理员机器可接受；多用户机器把 gost 改为 `-C` 配置文件（600） |
+| DNS 仍显示中转国 | 只加了 TCP 规则、没加 UDP 53，或 unbound 的上游没进 gost | 三条规则都要；确认 `unbound` 的 TCP 53 也被 UID 劫持 |
+
+### 回退
+
+- 停本机隧道：关掉对应的 `ssh -N -f relay-webjump` 进程；
+- 中转：`sudo systemctl disable --now webjump-rules`，删 `webjump` 用户与 `authorized_keys`；
+- 若要恢复旧的「中转回环 SOCKS」：把备份的 unit 放回 `/etc/systemd/system/`，`daemon-reload && enable --now`，本机改回 `ssh -N -f -L 1080:127.0.0.1:1080 <中转别名>`。
 
 ## 六、和「本机 Clash 链式」怎么选
 
@@ -192,3 +310,5 @@ sudo userdel -r relayuser
 ```
 
 AdsPower 里改回 `127.0.0.1:7897`（本机 Clash）或其它代理即可。美国出口的 SS（或 SOCKS5）可以保留，不影响。
+
+浏览器 SSH -D 跳板的回退见「五之二」末段：先停本机 `ssh -N -f`，再 `systemctl disable --now webjump-rules`。

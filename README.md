@@ -2,7 +2,7 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.12.08.1 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.08.2 ｜ 许可：MIT ｜ 作者：future
 
 一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
@@ -25,7 +25,7 @@
 <summary>agent 看到这句时该怎么做</summary>
 
 1. `git clone https://github.com/futureYYY/claude-antiban-skill`（拉不下来就让用户给 zip，解压后同样处理）
-2. 读 `AGENTS.md`（硬规则）和 `00-START-HERE.md`（Step 1→17 剧本）
+2. 读 `AGENTS.md`（硬规则）和 `00-START-HERE.md`（Step 1→19 剧本）
 3. 一步一步执行，每步都要跑出「你会看到什么」里的判据才算通过，不许跳步
 4. 能自己做的全部自己做，只在付款、手机接码、证件自拍、UAC 弹窗这四类事情上找用户
 5. 卡住时按 `references/07-agent-protocol.md` 的四段式回报：【卡在 Step N】/ 现状 / 判定 / 需要你 / 拿到之后我会
@@ -51,7 +51,7 @@ claude-antiban-2026/
 │   ├── 07-agent-protocol.md        卡住时怎么向你回报（四段式）
 │   ├── 09-mobile.md                手机端（可选）
 │   ├── 10-quota-switching.md       多账号额度轮换（可选）
-│   ├── 11-adspower-two-hop-relay.md  双服务器链式：AdsPower 不开本机 Clash（可选）
+│   ├── 11-adspower-two-hop-relay.md  双服务器链式：AdsPower + 浏览器 SSH -D 跳板（可选）
 │   └── 12-clash-desktop-and-phone.md 桌面/手机 Clash 现状对照（参考）
 ├── scripts/                        13 个可直接运行的脚本
 │   ├── check-ip-quality.sh         IP 质量五项检测
@@ -79,7 +79,7 @@ claude-antiban-2026/
 
 > 从 github 上安装此 skill：https://github.com/futureYYY/claude-antiban-skill ，把 Claude 稳定使用的环境从零搭起来，一步步带我走。
 
-agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 17 执行；你只在付款、收验证码、出证件的时候出现。
+agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 19 执行；你只在付款、收验证码、出证件的时候出现。
 
 **实际用法**：本机不装 Claude Code，用 Qoder 这类 agent 下发指令，通过 SSH 让服务器上的 Claude 执行任务。
 
@@ -98,11 +98,12 @@ agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 17 执行
 
 ## 2026-12-08 更新
 
+- **2026.12.08.2 · 双服务器方案再收紧**：中转不再监听 SOCKS；浏览器改用 `ssh -N -f` + `nologin` 用户 `webjump` + iptables UID 重定向，DNS 也走美国。效果：必须密钥、机器上无开放 SOCKS；补 `ClearAllForwardings` 吞 `-D`、1080/1081 被 Clash/mihomo 占用、Windows 空 DACL 等坑
 - 新增 **桌面/手机 Clash 现状对照**：桌面 Clash Verge Rev 用 profile 脚本注入节点（`dialer-proxy`、TUN 排除、DNS）；手机 CMFA 两种配置（日本→美国链式 / KR SS）与 adb 导入
 - 手机验收四项：出口 IP、DNS 全美国、WebRTC 无泄露、服务器侧来源是中转 IP
 - 坑：同名配置都显示「已激活」、导入后未激活、桌面改生成物被覆盖
-- **选型**：服务器之间 / 跨境上游一律用 Shadowsocks（`-F=ss://…`），不要用明文 SOCKS5；SOCKS5 只留在本机回环
-- 详见 `references/12-clash-desktop-and-phone.md`
+- **选型**：服务器之间 / 跨境上游一律用 Shadowsocks（`-F=ss://…`），不要用明文 SOCKS5；中转服务器上不要监听 SOCKS
+- 详见 `references/12-clash-desktop-and-phone.md`、`references/11-adspower-two-hop-relay.md` 五之二
 
 ## 2026-12-07 更新
 
