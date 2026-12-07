@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.07 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.08 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -40,10 +40,11 @@ claude-antiban-2026/
 │   ├── 07-agent-protocol.md        Four-part format for reporting blockers
 │   ├── 09-mobile.md                Mobile device (optional)
 │   ├── 10-quota-switching.md       Multi-account quota rotation (optional)
-│   └── 11-adspower-two-hop-relay.md  Two-server SSH relay for AdsPower (no local Clash)
+│   ├── 11-adspower-two-hop-relay.md  Two-server SSH relay for AdsPower (no local Clash)
+│   └── 12-clash-desktop-and-phone.md Desktop/phone Clash current setups (reference)
 ├── scripts/                        13 runnable scripts
 ├── assets/                         QR codes (qr/) and proof screenshots (proof/)
-└── MANIFEST.sha256                 Integrity manifest (38 files)
+└── MANIFEST.sha256                 Integrity manifest (39 files)
 ```
 
 ---
@@ -68,6 +69,13 @@ Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner abov
 - Qoder: `~/.qoder/skills/claude-antiban-2026/`
 
 ---
+
+## Update 2026-12-08
+
+- New **desktop/phone Clash setups**: Clash Verge Rev injects nodes via a profile script (`dialer-proxy`, TUN exclusions, DNS); CMFA has two profiles (Japan→US chain / KR SS) with adb import
+- Phone acceptance: exit IP, all-US DNS, no WebRTC leaks, server-side source is the relay IP
+- Pitfalls: same-named profiles both show "active", imports that are never activated, editing generated `clash-verge.yaml`
+- See `references/12-clash-desktop-and-phone.md`
 
 ## Update 2026-12-07
 

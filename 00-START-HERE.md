@@ -542,6 +542,20 @@ ssh -p <SSH端口> root@<IP> "claude-safe -p 'Reply with exactly: OK'"
 
 ---
 
+### Step 19 · 桌面/手机 Clash 现状对照（参考，约 20 分钟）
+
+**什么时候看**：要复刻当前电脑/手机 Clash 的配置，或换节点、换订阅后做对照检查。
+
+**桌面 Clash Verge Rev**：节点与策略在 **profile 脚本**里注入；链式靠 `dialer-proxy` 写日本节点精确名；**不要点界面「链式代理」按钮**；TUN 要排除代理服务器 IP；DNS 用 `respect-rules` + 国外 DoH。
+
+**手机 CMFA**：两张配置（日本→美国链式 / KR SS 中继）；**导入前先停 VPN**；保存后必须**点最新那张卡激活**（同名卡都显示「已激活」，按「N 分钟前/近期」认）。
+
+**验收四项**：出口 IP、DNS 全美国、WebRTC 无泄露、服务器侧来源是中转 IP。
+
+**细节**：`references/12-clash-desktop-and-phone.md`
+
+---
+
 ## 每次用 Claude Code 之前，先过这三条
 
 **不是可选项。** 漏一条不会有任何报错，只会悄悄把真实 IP 写进服务器日志。
@@ -617,6 +631,9 @@ ssh <alias> "claude-safe -p 'Reply with exactly: OK'"
 | 明文 SOCKS5 直连报 `ERR_CONNECTION_RESET` | 跨境线路间歇重置，换 SSH 加密隧道，见 `references/11` |
 | SSH 代理下 WebRTC 漏 IP | WebRTC 改「禁用」，启动参数加 `--disable-quic`，见 `references/11` |
 | 双服务器方案 DNS 落中转国 | 用 unbound + 按 UID 劫持，把 DNS 从美国发出，见 `references/11` |
+| 手机两张配置都显示「已激活」 | 按「N 分钟前/近期」点最新那张；验活看代理页节点名/出口 IP，见 `references/12` |
+| 手机导入后还是走旧节点 | 保存后要点最新卡激活；导入前先停 VPN，见 `references/12` |
+| 桌面/手机 KR 节点时通时断 | 跨境明文/端口被干扰，主链路别依赖它，见 `references/11`、`references/12` |
 | `claude: command not found` | `ln -sf /root/.local/bin/claude /usr/local/bin/claude` |
 
 完整 16 条在 `references/06-redlines-and-lessons.md`。
