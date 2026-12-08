@@ -1,9 +1,9 @@
 ---
 name: claude-antiban-2026
-version: 2026.12.08.3
+version: 2026.12.08.4
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.08.3 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.08.4 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
 description_zh: 免费开源。2026 年 12 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理（桌面/手机现状配置）、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 11 篇专题与 13 个脚本。
 description_en: A free, open-source field guide to keeping Claude accounts alive, updated Dec 2026. Covers US residential IP validation, a Clash chain proxy (desktop and phone setups), a two-server SSH relay for AdsPower and browser SSH -D jump hosts without local Clash, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 11 deep-dive chapters and 13 runnable scripts.
 examples:
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.08.3）
+# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.08.4）
 
 > ## 阅读前须知
 >
@@ -428,6 +428,7 @@ examples:
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| 2026.12.08.4 | 2026-12-08 | README 首屏加 AdsPower 周卡权益说明与链接；正文「AdsPower 指纹环境」改为可点击。 |
 | 2026.12.08.3 | 2026-12-08 | 新增「推荐工具」区块（README/官网）与 `references/03` 使用说明：AdsPower 为作者实测产品，附注册链接。 |
 | 2026.12.08.2 | 2026-12-08 | 双服务器方案再收紧：中转不再监听 SOCKS；浏览器改用 **SSH -D + `nologin` 用户 `webjump` + iptables UID 重定向**，DNS 也走美国；补 `ClearAllForwardings` 吞 `-D`、1080/1081 被 Clash/mihomo 占用、Windows 空 DACL 等坑。 |
 | 2026.12.08.1 | 2026-12-08 | 双服务器链式改为 **服务器之间也用 SS 加密**（`-F=ss://…@出口:34567`），明文 SOCKS5 只保留在本机回环；补「为什么不用明文 SOCKS5」与对应坑表。 |

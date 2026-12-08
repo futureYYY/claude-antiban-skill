@@ -2,11 +2,13 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.08.3 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.08.4 ｜ License: MIT**
 
-A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
+A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
 > This is **a method**, not a guarantee. Whether an account survives depends on execution, account origin, whether IP / payment / KYC are consistent, and the platform's own policy.
+
+> 🎁 Register through the link below to claim an AdsPower 10-environment weekly pass (activate it manually under "Free trial" in the client): https://www.adspower.net/share/IlXV6l
 
 ---
 

@@ -2,11 +2,13 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.12.08.3 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.08.4 ｜ 许可：MIT ｜ 作者：future
 
-一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
+一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 [AdsPower 指纹环境](https://www.adspower.net/share/IlXV6l)，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
 > 它记录的是「一套方法」，**不是「保证不被封」的承诺**。账号是否被封取决于执行是否到位、账号来源、IP / 支付 / KYC 是否同源，以及平台策略。
+
+> 🎁 通过下方链接注册，可领 AdsPower【10 环境 · 周卡】会员一张（客户端左下角「免费试用」手动激活）：https://www.adspower.net/share/IlXV6l
 
 ---
 
