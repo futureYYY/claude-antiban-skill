@@ -2,6 +2,8 @@
 
 # 阶段 5：AdsPower 指纹浏览器
 
+> 作者实测使用 AdsPower；如需注册，可通过 [此链接](https://www.adspower.net/share/IlXV6l)，支持本项目持续更新。
+
 ## 为什么要它
 
 出口 IP 已经在美国了，但浏览器还会泄露：时区、语言、WebRTC 内网 IP、Canvas / WebGL、字体列表。

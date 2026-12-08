@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.08.2 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.08.3 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the AdsPower fingerprint browser, warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -48,6 +48,12 @@ claude-antiban-2026/
 ```
 
 ---
+
+## Recommended tool
+
+<a href="https://www.adspower.net/share/IlXV6l" target="_blank"><img src="https://app-global.adspower.net/static/jpg/reward_post_1_CN.DotqRIAo.jpg" alt="AdsPower" width="100%" /></a>
+
+> Used by the author in practice; registering through the link above helps keep this project updated.
 
 ## How to use
 

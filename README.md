@@ -2,7 +2,7 @@
 
 简体中文 ｜ [English](README.en.md)
 
-> 版本：2026.12.08.2 ｜ 许可：MIT ｜ 作者：future
+> 版本：2026.12.08.3 ｜ 许可：MIT ｜ 作者：future
 
 一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
 
@@ -70,6 +70,12 @@ claude-antiban-2026/
 ```
 
 ---
+
+## 推荐工具
+
+<a href="https://www.adspower.net/share/IlXV6l" target="_blank"><img src="https://app-global.adspower.net/static/jpg/reward_post_1_CN.DotqRIAo.jpg" alt="AdsPower" width="100%" /></a>
+
+> 作者实测使用；通过上方链接注册可支持本项目持续更新。
 
 ## 怎么用
 
