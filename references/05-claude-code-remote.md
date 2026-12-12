@@ -58,6 +58,42 @@ tmux send-keys -t clogin Enter        # 必须补这一次
 - 第一次 `send-keys ... Enter` 经常不提交（终端已经把 code 回显成 `***` 了，但没按下去）→ **单独再补一次 Enter**
 - `setup-token` **不会**自动存凭证，跑完没有 `~/.claude/.credentials.json`，要手工挂
 
+### 无头授权工程坑（2026-12-12 实测，3 次失败后定型）
+
+**定型流程（照抄即可）：**
+
+```bash
+# 1) 宽屏 + 保活起会话（-x 500 是防 token 折行的关键；sleep 保活防会话超时自毁）
+tmux kill-session -t cclogin 2>/dev/null
+tmux new-session -d -s cclogin -x 500 "bash -c 'claude setup-token; echo DONE_\$?; sleep 1800'"
+sleep 8
+# 2) 抓授权链接发给人（指纹浏览器里打开）
+tmux capture-pane -p -t cclogin | grep -oE 'https://claude.ai/oauth/authorize[^ ]*' | head -1
+# 3) 收到 code#state 后注入（-l 字面量模式；Enter 补一次）
+tmux send-keys -t cclogin -l '<code#state>'
+tmux send-keys -t cclogin Enter
+sleep 15
+# 4) 抓 token（-J 合并折行；写盘用 printf 不带换行）
+tmux capture-pane -p -J -t cclogin | grep -a 'sk-ant-oat' | head -1 | sed 's/.*sk-ant/sk-ant/' | tr -d ' '
+printf '%s' '<token>' > /root/.claude/tokens/<name>.env
+# 5) 验证：长度应≈108 字符；立刻跑一次
+CLAUDE_CODE_OAUTH_TOKEN=$(cat /root/.claude/tokens/<name>.env) claude --effort low -p "只回复两个字母：OK"
+tmux kill-session -t cclogin
+```
+
+**三个必踩的坑：**
+
+1. **不要用 `cat FIFO | script -qec 'claude setup-token'` 注入** —— 非交互 SSH 下 `script` 不把管道字符转发进伪终端，授权码永远进不了 TUI（表现为进程 0% CPU 空转等输入）。必须用 `tmux send-keys`。
+2. **tmux 会话必须保活** —— 裸跑 `setup-token` 时等待输入超时后会话自毁；人迟到的授权码直接作废（对应登录进程已不存在）。命令里带 `; sleep 1800`。
+3. **token 抓取必须宽屏单行** —— token 约 108 字符（`sk-ant-oat01-` 前缀），80 列终端会折成两行，`capture-pane` 抓出残缺 79 字符，存盘后调用报 `401 OAuth access token is invalid`（**最隐蔽的坑，错误信息完全不提截断**）。用 `-x 500` 建会话 + `capture-pane -p -J` 取整行；判据：token 长度 ≈108。
+
+### 新版 Claude Code（2.1.346+）附加坑
+
+- **root 下裸用 `--permission-mode bypassPermissions` 被拒**：`--dangerously-skip-permissions cannot be used with root/sudo privileges for security reasons` → 启动脚本里必须 `export IS_SANDBOX=1`（claude-safe / claude-max 都要带）。
+- **配置目录重建后报 "configuration file not found"**：`CLAUDE_CONFIG_DIR=<dir>` 要求 `<dir>/.claude.json` 存在；清空过目录就用默认配置（不设该变量）或先让 claude 初始化。
+- **新配置目录首次 `-p` 忽略工程内的 allow 规则**：日志提示 `this workspace has not been trusted`（工程里 `.claude/settings.local.json` 的权限条目作废）→ 在配置的 `.claude.json` 里补 `projects["<工程路径>"].hasTrustDialogAccepted = true`。
+- **登录态与 token 的关系**：`setup-token` 生成的 token 不写 `.credentials.json`，跑完仍是 "Not logged in" 是正常现象——所有调用必须显式 `CLAUDE_CODE_OAUTH_TOKEN=<token>`（这就是 claude-safe 存在的理由）。
+
 ## 三、token 落盘三层
 
 ```bash
