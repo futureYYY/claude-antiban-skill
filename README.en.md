@@ -120,7 +120,15 @@ Screen recording of the whole flow (1 minute, Google Play payment through to Pro
 
 https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4
 
-## Field evidence
+## Account status (updated 2026-12-16)
+
+- **Active**: the delivered Pro account — alive **4 days 14 h** (first authorized 2026-12-11 18:43 → checked 12-16 09:26); my new Pro account — alive **3 days 10 h** (authorized 2026-12-12 22:42:31 → checked 12-16 09:37)
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 for "automated game development" (appeal filed 12-10 03:42)
+- **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
+
+Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
+
+## Field evidence (2026-11-28 · outdated)
 
 As of 2026-11-28, both accounts are healthy — neither was banned:
 

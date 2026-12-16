@@ -146,7 +146,15 @@ agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 19 执行
 
 https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4
 
-## 实测记录
+## 账号现状（2026-12-16 更新）
+
+- **在役**：合作交付的 Pro 号存活 **4 天 14 小时**（2026-12-11 18:43 首次授权 → 12-16 09:26 实测）；自己的新 Pro 号存活 **3 天 10 小时**（2026-12-12 22:42:31 → 12-16 09:37 实测）
+- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 因「自动化跑游戏」被 Anthropic 吊销访问权限（12-10 03:42 已申诉）
+- **⚠ 不要自动化作业**：不要把订阅号当 API 后端——不要 `claude -p` 无人值守批量跑、不要撞满额度、不要在网页 / 本机 / 服务器之间来回换环境
+
+封禁邮件原文 + 中文翻译 + 细节：<https://tokendock.online/evidence#status>
+
+## 实测记录（2026-11-28 · 已过时）
 
 截至 2026-11-28，两个号都正常，没有一个被封：
 
