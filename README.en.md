@@ -123,7 +123,7 @@ https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immer
 ## Account status (updated 2026-12-16)
 
 - **Active**: the delivered Pro account — alive **4 days 14 h** (first authorized 2026-12-11 18:43 → checked 12-16 09:26); my new Pro account — alive **3 days 10 h** (authorized 2026-12-12 22:42:31 → checked 12-16 09:37)
-- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 for "automated game development" (appeal filed 12-10 03:42)
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed)
 - **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
 
 Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
