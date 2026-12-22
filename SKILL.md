@@ -1,9 +1,9 @@
 ---
 name: claude-antiban-2026
-version: 2026.12.12
+version: 2026.12.13
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.12 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.13 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
 description_zh: 免费开源。2026 年 12 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理（桌面/手机现状配置）、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 11 篇专题与 13 个脚本。
 description_en: A free, open-source field guide to keeping Claude accounts alive, updated Dec 2026. Covers US residential IP validation, a Clash chain proxy (desktop and phone setups), a two-server SSH relay for AdsPower and browser SSH -D jump hosts without local Clash, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 11 deep-dive chapters and 13 runnable scripts.
 examples:
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.12）
+# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.13）
 
 > ## 阅读前须知
 >
@@ -251,6 +251,8 @@ examples:
 
 ### Phase 8 · 远程用 Claude Code
 
+> **免费版能力边界**：Claude Code 只装在服务器上，文件读写与命令执行都发生在**服务器本地**；它**改不了你本机（自己的电脑）上的文件**。要改本机文件，先 `scp`/`rsync`/`git` 传到服务器，改完再同步回来。付费的全链路交付版额外提供本机侧读写与命令执行。
+>
 > **本机不用装 Claude Code。** 实际用法：用 Qoder 这类 coding agent 下发指令，经 SSH 交给服务器上的 Claude 执行；本机只保留编辑器与浏览器。
 
 - **做什么**：服务器 `claude setup-token` 登录（授权链接拿到**指纹浏览器**里打开）→ 装 `claude-safe` / `cc` → 从本机 SSH 过去用
@@ -428,6 +430,7 @@ examples:
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| 2026.12.13 | 2026-12-13 | 明确**免费版能力边界**：文件读写与命令执行均在服务器本地，不含本机文件读写；付费版额外提供本机侧读写与命令执行。README 新增「免费版与付费版的区别」。 |
 | 2026.12.12 | 2026-12-12 | 补无头授权工程坑（`references/05`）：①`cat FIFO | script` 伪终端不转发字符（授权码进不了 TUI，必须 tmux send-keys）②tmux 会话不保活会超时自毁、迟到的授权码作废（命令带 `; sleep 1800`）③窄终端 token 折行截断致 401（108 字符 token 用 -x 500 宽屏 + `capture-pane -J` 抓整行，长度≈108 为判据）；附定型流程与新版附加坑（root 需 IS_SANDBOX=1、配置目录缺 .claude.json、workspace 信任补丁）。 |
 | 2026.12.08.4 | 2026-12-08 | README 首屏加 AdsPower 周卡权益说明与链接；正文「AdsPower 指纹环境」改为可点击。 |
 | 2026.12.08.3 | 2026-12-08 | 新增「推荐工具」区块（README/官网）与 `references/03` 使用说明：AdsPower 为作者实测产品，附注册链接。 |
