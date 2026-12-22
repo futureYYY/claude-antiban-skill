@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.22.1 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.22.2 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -29,7 +29,7 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 
 | Item | Free (this repo) | Paid (full-chain delivery) |
 |---|---|---|
-| Server | You pick, buy and configure it (docs + scripts) | We select, purchase and configure it — **one machine per client, dedicated node** |
+| Server | You pick, buy and configure it (docs + scripts) | We select, purchase and configure it — **one machine, one environment, one account per client, dedicated node** |
 | Egress & chain | You build it (docs + scripts) | Built for you, dedicated exit node |
 | Fingerprint environment | You configure it (`references/03`) | Configured for you: AdsPower, timezone and locale aligned |
 | Claude web | You configure it | Configured for you, works on open |

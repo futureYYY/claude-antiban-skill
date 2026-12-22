@@ -1,9 +1,9 @@
 ---
 name: claude-antiban-2026
-version: 2026.12.22.1
+version: 2026.12.22.2
 display_name: Claude 防封 skill
 display_name_en: Claude Anti-Ban Skill
-description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.22.1 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
+description: 免费开源的 Claude 账号防封全链路实操手册（作者 future，2026.12.22.2 版）。从挑选美国住宅 IP、搭 Clash 链式代理、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、堵 DNS/IPv6 泄漏、配置 AdsPower 指纹环境，到注册养号、订阅与支付渠道选择、Claude Code 远程使用、封号自查，共 11 篇专题 + 13 个可直接运行的脚本。当用户问 Claude 防封、账号被封、住宅 IP 识别、链式代理、指纹浏览器、Claude Code 远程使用时使用。
 description_zh: 免费开源。2026 年 12 月版 Claude 防封全链路手册：住宅 IP 识别与验收、Clash 链式代理（桌面/手机现状配置）、双服务器 SSH 链式（AdsPower / 浏览器 SSH -D 跳板，不开本机 Clash）、DNS/IPv6 泄漏排查、AdsPower 指纹环境、注册与养号节奏、订阅支付渠道现状（自备跨境卡走 Google Play，或成品号）、Claude Code 远程部署、封号自查清单。附 11 篇专题与 13 个脚本。
 description_en: A free, open-source field guide to keeping Claude accounts alive, updated Dec 2026. Covers US residential IP validation, a Clash chain proxy (desktop and phone setups), a two-server SSH relay for AdsPower and browser SSH -D jump hosts without local Clash, DNS/IPv6 leak checks, AdsPower fingerprint setup, an account warming schedule, current payment options, remote Claude Code over SSH, and a ban self-check list. 11 deep-dive chapters and 13 runnable scripts.
 examples:
@@ -16,7 +16,7 @@ examples:
 
 > 作者：future ｜ https://github.com/futureYYY/claude-antiban-skill ｜ MIT
 
-# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.22.1）
+# Claude 防封全链路（2026.12 开源版 · 更新至 2026.12.22.2）
 
 > ## 阅读前须知
 >
@@ -434,6 +434,7 @@ examples:
 
 | 版本 | 日期 | 改了什么 |
 |---|---|---|
+| 2026.12.22.2 | 2026-12-22 | 服务器行口径统一为「一客一机一环境一账号」；官网清理过期计数与元信息（专题/脚本/步骤数、版本号、更新时间）。 |
 | 2026.12.22 | 2026-12-22 | 付费版边界口径补全：一客一机一环境一账号。 |
 | 2026.12.22 | 2026-12-22 | 更新交付周期口径：**10 天**（不算排期，最快）= 3 天我方稳定使用不被封才交付 + 客户体验 7 天未被封算最终交付；README/SKILL/官网同步。 |
 | 2026.12.21 | 2026-12-21 | 把「免费版 / 付费版」差异升级为完整对照表（服务器、出口、指纹环境、网页端、账号订阅、Claude Code、文件读写、交付、监控、手册、质保、周期）；补付费版质保公式与边界（一客一机一环境一账号、不共享、不批量、聊天正文不采集、Orca 按目录授权）。 |
