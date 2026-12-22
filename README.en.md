@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.22 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.22.1 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -62,7 +62,7 @@ A 30-day service window, counted from delivery acceptance to the day the account
 
 **Paid edition boundaries**
 
-No shared accounts, no multi-user sharing, no bulk account creation; one machine and one environment per client.
+No shared accounts, no multi-user sharing, no bulk account creation; one machine, one environment, one account per client.
 Chat content is not collected by default; troubleshooting requires client authorization. Orca file access is scoped to a nominated project directory, not the whole machine.
 The warranty covers policy-driven bans only; bans caused by the client changing credentials, switching environments, sharing, or violating automation rules are not covered.
 
