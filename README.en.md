@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.08.4 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.16 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -22,6 +22,20 @@ A field-tested playbook for keeping Claude accounts alive: picking a genuine US 
 > Using https://github.com/futureYYY/claude-antiban-skill, set up a stable Claude environment from scratch and walk me through it step by step.
 
 Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone the repo and follow it.
+
+---
+
+## Free vs. paid (important)
+
+**Free edition (this repo)**: Claude Code runs **only on the server**. All file reads/writes and command execution happen on the server.
+
+- Can read/write: files on the server, run commands on the server
+- Cannot read/write: **files on your own computer**
+- To edit local files: upload them to the server (`scp` / `rsync` / `git`), edit there, then sync back
+
+**Paid edition (full-chain delivery service)**: adds local-side read/write and command execution, so it can edit your local project files directly with no manual transfer.
+
+> In short: **the free edition gets you working; the paid edition is the full service.** The free edition covers the entire server side; the paid edition adds direct local read/write.
 
 ---
 
