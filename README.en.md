@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.16 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.21 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -27,15 +27,44 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 
 ## Free vs. paid (important)
 
-**Free edition (this repo)**: Claude Code runs **only on the server**. All file reads/writes and command execution happen on the server.
+| Item | Free (this repo) | Paid (full-chain delivery) |
+|---|---|---|
+| Server | You pick, buy and configure it (docs + scripts) | We select, purchase and configure it — **one machine per client, dedicated node** |
+| Egress & chain | You build it (docs + scripts) | Built for you, dedicated exit node |
+| Fingerprint environment | You configure it (`references/03`) | Configured for you: AdsPower, timezone and locale aligned |
+| Claude web | You configure it | Configured for you, works on open |
+| Account & subscription | You register and pay | **Ready-made account with subscription** |
+| Claude Code | You install it on the server | Installed on the server + **Orca client** |
+| File I/O and commands | **Server side only** | Server + **local machine** (Orca, scoped to a chosen directory) |
+| Delivery | Follow the docs yourself | ZIP bundle + the client's local agent configures it |
+| Monitoring | Self-check scripts | **Orbit dashboard**: survival, quota, nodes, link latency |
+| Manual | `SKILL.md` / `references/` | Client manual (no technical detail) |
+| Warranty | None | **30 days**: replacement account, or pro-rata refund |
+| Timeline | Your own pace | About a month (warm-up + procurement + scheduling) |
+
+> In short: **the free edition gets you working; the paid edition is the full service.**
+> The free edition covers the whole server side; the paid edition adds a ready-made account, done-for-you configuration, local file I/O, monitoring and warranty.
+
+**Free edition limits**
+
+Claude Code runs **only on the server**. All file reads/writes and command execution happen on the server.
 
 - Can read/write: files on the server, run commands on the server
 - Cannot read/write: **files on your own computer**
 - To edit local files: upload them to the server (`scp` / `rsync` / `git`), edit there, then sync back
 
-**Paid edition (full-chain delivery service)**: adds local-side read/write and command execution, so it can edit your local project files directly with no manual transfer.
+**Paid edition warranty**
 
-> In short: **the free edition gets you working; the paid edition is the full service.** The free edition covers the entire server side; the paid edition adds direct local read/write.
+A 30-day service window, counted from delivery acceptance to the day the account is banned:
+
+- a replacement ready-made account at the same tier (a replacement that is banned again is not covered), or
+- a pro-rata refund: `amount paid × (1 − 20%) × (30 − days survived) ÷ 30`
+
+**Paid edition boundaries**
+
+No shared accounts, no multi-user sharing, no bulk account creation; one machine and one environment per client.
+Chat content is not collected by default; troubleshooting requires client authorization. Orca file access is scoped to a nominated project directory, not the whole machine.
+The warranty covers policy-driven bans only; bans caused by the client changing credentials, switching environments, sharing, or violating automation rules are not covered.
 
 ---
 
