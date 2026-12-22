@@ -2,7 +2,7 @@
 
 [简体中文](README.md) ｜ English
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.21 ｜ License: MIT**
+**Free & open source ｜ Author: future ｜ Version: 2026.12.22 ｜ License: MIT**
 
 A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
 
@@ -40,7 +40,7 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 | Monitoring | Self-check scripts | **Orbit dashboard**: survival, quota, nodes, link latency |
 | Manual | `SKILL.md` / `references/` | Client manual (no technical detail) |
 | Warranty | None | **30 days**: replacement account, or pro-rata refund |
-| Timeline | Your own pace | About a month (warm-up + procurement + scheduling) |
+| Timeline | Your own pace | **10 days** (fastest, excluding queue): 3 days of stable use on our side before delivery + 7 days of client trial; final acceptance if still unbanned |
 
 > In short: **the free edition gets you working; the paid edition is the full service.**
 > The free edition covers the whole server side; the paid edition adds a ready-made account, done-for-you configuration, local file I/O, monitoring and warranty.
