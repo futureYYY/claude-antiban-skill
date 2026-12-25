@@ -70,11 +70,17 @@ The warranty covers policy-driven bans only; bans caused by the client changing 
 
 Dashboard: <https://www.tokendock.online/orbit/> (admin login). The four screenshots from 2026-12-25 20:12–20:14 belong to one point in time:
 
-| Accounts | Quota |
-|---|---|
-| ![Accounts](assets/orbit/orbit-accounts.webp) | ![Quota](assets/orbit/orbit-quota.webp) |
-| **Customers** | **Overview** |
-| ![Customers](assets/orbit/orbit-customers.webp) | ![Overview](assets/orbit/orbit-overview.webp) |
+**Accounts**
+![Accounts](assets/orbit/orbit-accounts.webp)
+
+**Quota**
+![Quota](assets/orbit/orbit-quota.webp)
+
+**Customers**
+![Customers](assets/orbit/orbit-customers.webp)
+
+**Overview**
+![Overview](assets/orbit/orbit-overview.webp)
 
 - **2026-12-25 20:12–20:14 · one snapshot**: 2 managed accounts, 100% survival (14 d 1 h / 12 d 21 h); 0 five-hour alarms, 1 weekly alarm (client B 15% weekly, own account 95%); 4 customers, 1 online; Claude survival 100% (2/2), token usage 121.45M.
 - **2026-12-21**: first public Orbit dashboard screenshots, 3 nodes online.
@@ -183,7 +189,7 @@ https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immer
 ## Account status (updated 2026-12-16)
 
 - **Active**: the delivered Pro account — alive **4 days 14 h** (first authorized 2026-12-11 18:43 → checked 12-16 09:26); my new Pro account — alive **3 days 10 h** (authorized 2026-12-12 22:42:31 → checked 12-16 09:37)
-- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed)
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed, decision upheld)
 - **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
 
 Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>

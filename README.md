@@ -81,11 +81,17 @@ Claude Code 只装在**服务器**上，所有文件读写与命令执行都发�
 
 后台入口：<https://www.tokendock.online/orbit/>（管理员登录）。2026-12-25 20:12–20:14 的四张截图属于同一个时间点：
 
-| 账号管理 | 额度管理 |
-|---|---|
-| ![账号管理](assets/orbit/orbit-accounts.webp) | ![额度管理](assets/orbit/orbit-quota.webp) |
-| **客户管理** | **运营总览** |
-| ![客户管理](assets/orbit/orbit-customers.webp) | ![运营总览](assets/orbit/orbit-overview.webp) |
+**账号管理**
+![账号管理](assets/orbit/orbit-accounts.webp)
+
+**额度管理**
+![额度管理](assets/orbit/orbit-quota.webp)
+
+**客户管理**
+![客户管理](assets/orbit/orbit-customers.webp)
+
+**运营总览**
+![运营总览](assets/orbit/orbit-overview.webp)
 
 - **2026-12-25 20:12–20:14 · 一次后台快照**：2 个在管账号，存活率 100%（存活 14 天 1 时 / 12 天 21 时）；5 小时触线 0、周额度触线 1（客户B 周额度 15%、独立账号 95%）；客户 4 条，在线 1；Claude 存活率 100%（2/2），Token 消耗 121.45M。
 - **2026-12-21**：第一次公开 Orbit 后台截图，3 个节点在线。
@@ -209,7 +215,7 @@ https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immer
 ## 账号现状（2026-12-16 更新）
 
 - **在役**：合作交付的 Pro 号存活 **4 天 14 小时**（2026-12-11 18:43 首次授权 → 12-16 09:26 实测）；自己的新 Pro 号存活 **3 天 10 小时**（2026-12-12 22:42:31 → 12-16 09:37 实测）
-- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 被 Anthropic 吊销访问权限（订阅 OAuth 当 API 用 + 机房 IP + 满额自动化；封禁前没用网页版：Claude Code 100% / Chats 0%；已申诉）
+- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 被 Anthropic 吊销访问权限（订阅 OAuth 当 API 用 + 机房 IP + 满额自动化；封禁前没用网页版：Claude Code 100% / Chats 0%；已申诉但保持原判）
 - **⚠ 不要自动化作业**：不要把订阅号当 API 后端——不要 `claude -p` 无人值守批量跑、不要撞满额度、不要在网页 / 本机 / 服务器之间来回换环境
 
 封禁邮件原文 + 中文翻译 + 细节：<https://tokendock.online/evidence#status>
