@@ -66,6 +66,20 @@ No shared accounts, no multi-user sharing, no bulk account creation; one machine
 Chat content is not collected by default; troubleshooting requires client authorization. Orca file access is scoped to a nominated project directory, not the whole machine.
 The warranty covers policy-driven bans only; bans caused by the client changing credentials, switching environments, sharing, or violating automation rules are not covered.
 
+## What the paid edition looks like: Orbit dashboard timeline
+
+Dashboard: <https://www.tokendock.online/orbit/> (admin login). Real screenshots from 2026-12-25, newest first:
+
+- **2026-12-25 20:14 · Accounts**: 2 managed accounts, 100% survival; AC•••••F 14 d 1 h, AC•••••5 12 d 21 h, 0 anomalies, 0 permanent bans.
+- **2026-12-25 20:14 · Quota**: 0 five-hour alarms, 1 weekly alarm; client B at 15% weekly (quota-limited), own account at 95% (auto-cutoff on).
+- **2026-12-25 20:14 · Customers**: 4 customers — 1 online, 2 offline, 1 revoked, 1 expiring.
+- **2026-12-25 20:13 · Overview**: 1 of 2 customers online, Claude survival 100% (2/2), token usage 121.45M.
+- **2026-12-21**: first public Orbit dashboard screenshots, 3 nodes online.
+- **2026-12-16**: evidence page updated, two Pro accounts active.
+- **2026-12-11 → 12-12**: first authorization of both accounts.
+
+Full timeline and all four screenshots: [docs/orbit-ops.md](docs/orbit-ops.md)
+
 ---
 
 ## What's inside
