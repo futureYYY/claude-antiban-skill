@@ -68,12 +68,15 @@ The warranty covers policy-driven bans only; bans caused by the client changing 
 
 ## What the paid edition looks like: Orbit dashboard timeline
 
-Dashboard: <https://www.tokendock.online/orbit/> (admin login). Real screenshots from 2026-12-25, newest first:
+Dashboard: <https://www.tokendock.online/orbit/> (admin login). The four screenshots from 2026-12-25 20:12–20:14 belong to one point in time:
 
-- **2026-12-25 20:14 · Accounts**: 2 managed accounts, 100% survival; AC•••••F 14 d 1 h, AC•••••5 12 d 21 h, 0 anomalies, 0 permanent bans.
-- **2026-12-25 20:14 · Quota**: 0 five-hour alarms, 1 weekly alarm; client B at 15% weekly (quota-limited), own account at 95% (auto-cutoff on).
-- **2026-12-25 20:14 · Customers**: 4 customers — 1 online, 2 offline, 1 revoked, 1 expiring.
-- **2026-12-25 20:13 · Overview**: 1 of 2 customers online, Claude survival 100% (2/2), token usage 121.45M.
+| Accounts | Quota |
+|---|---|
+| ![Accounts](assets/orbit/orbit-accounts.webp) | ![Quota](assets/orbit/orbit-quota.webp) |
+| **Customers** | **Overview** |
+| ![Customers](assets/orbit/orbit-customers.webp) | ![Overview](assets/orbit/orbit-overview.webp) |
+
+- **2026-12-25 20:12–20:14 · one snapshot**: 2 managed accounts, 100% survival (14 d 1 h / 12 d 21 h); 0 five-hour alarms, 1 weekly alarm (client B 15% weekly, own account 95%); 4 customers, 1 online; Claude survival 100% (2/2), token usage 121.45M.
 - **2026-12-21**: first public Orbit dashboard screenshots, 3 nodes online.
 - **2026-12-16**: evidence page updated, two Pro accounts active.
 - **2026-12-11 → 12-12**: first authorization of both accounts.
