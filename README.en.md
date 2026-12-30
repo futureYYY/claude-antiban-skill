@@ -66,6 +66,27 @@ No shared accounts, no multi-user sharing, no bulk account creation; one machine
 Chat content is not collected by default; troubleshooting requires client authorization. Orca file access is scoped to a nominated project directory, not the whole machine.
 The warranty covers policy-driven bans only; bans caused by the client changing credentials, switching environments, sharing, or violating automation rules are not covered.
 
+## What the paid edition looks like: Orbit dashboard timeline
+
+The three screenshots from 2026-12-30 19:04–19:05 belong to one point in time (new dashboard UI):
+
+**Accounts**
+![Accounts](assets/orbit/orbit-accounts.webp)
+
+**Quota**
+![Quota](assets/orbit/orbit-quota.webp)
+
+**Overview**
+![Overview](assets/orbit/orbit-overview.webp)
+
+- **2026-12-30 19:04–19:05 · one snapshot**: 2 managed accounts, 100% survival (19 d / 17 d 20 h); 0 five-hour alarms, 0 weekly alarms (us4837 weekly 24%, us9929 weekly 98%); Claude survival 100% (2/2), token usage 622.93M (+117.3%).
+- **2026-12-25 20:12–20:14**: 2 managed accounts, 100% survival, token usage 121.45M.
+- **2026-12-21**: first public Orbit dashboard screenshots, 3 nodes online.
+- **2026-12-16**: evidence page updated, two Pro accounts active.
+- **2026-12-11 → 12-12**: first authorization of both accounts.
+
+Full timeline and screenshots: [docs/orbit-ops.md](docs/orbit-ops.md)
+
 ---
 
 ## What's inside
@@ -163,10 +184,10 @@ Screen recording of the whole flow (1 minute, Google Play payment through to Pro
 
 https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4
 
-## Account status (updated 2026-12-16)
+## Account status (updated 2026-12-30)
 
-- **Active**: the delivered Pro account — alive **4 days 14 h** (first authorized 2026-12-11 18:43 → checked 12-16 09:26); my new Pro account — alive **3 days 10 h** (authorized 2026-12-12 22:42:31 → checked 12-16 09:37)
-- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed)
+- **Active**: us9929 test account (Pro) — alive **19 days** (first authorized 2026-12-11 18:43:32); us4837 own account (Pro) — alive **17 d 20 h** (first authorized 2026-12-12 22:23:37). Both accounts are reported healthy, anomalies 0.
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed, decision upheld)
 - **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
 
 Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
