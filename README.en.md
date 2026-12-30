@@ -1,31 +1,76 @@
+[![TokenDock · Claude Field Guide](assets/tokendock.svg)](https://tokendock.online/)
+
 # Claude Anti-Ban Skill
 
-[简体中文](README.md) ｜ English
+[简体中文](README.md) · English　|　By [future](https://github.com/futureYYY/claude-antiban-skill)
 
-**Free & open source ｜ Author: future ｜ Version: 2026.12.22.2 ｜ License: MIT**
+[![Release v2026.12.22.2 · Field notes 2026.12.30 · MIT · Linux / macOS / Windows](assets/status.svg)](https://github.com/futureYYY/claude-antiban-skill/releases)
 
-A field-tested playbook for keeping Claude accounts alive: picking a genuine US residential IP, building a Clash chain proxy, plugging DNS/IPv6 leaks, configuring the [AdsPower fingerprint browser](https://www.adspower.net/share/IlXV6l), warming up an account, choosing a payment route, running Claude Code remotely, and self-checking after a ban.
+> **Partner offer · [AdsPower](https://www.adspower.net/share/IlXV6l)　|　10 browser environments for one week**
+>
+> [Register through the partner link →](https://www.adspower.net/share/IlXV6l) Then select **Free trial** in the lower-left corner of the desktop app to activate the weekly pass manually.
+>
+> The author uses AdsPower. Registrations through this link support the project. AdsPower sets the offer terms. You don't need to register to read the guide.
 
-> This is **a method**, not a guarantee. Whether an account survives depends on execution, account origin, whether IP / payment / KYC are consistent, and the platform's own policy.
+[Quick start](#start) · [Free vs. paid](#compare) · [Documentation](#docs) · [Field notes](#evidence) · [FAQ](#faq) · [Website](https://tokendock.online/) · [Community trial](https://tokendock.online/benefits/)
 
-> 🎁 Register through the link below to claim an AdsPower 10-environment weekly pass (activate it manually under "Free trial" in the client): https://www.adspower.net/share/IlXV6l
+## Who is this for?
 
----
+This guide is for Claude web and Claude Code users who want to understand where their tools run, read quota reports and troubleshoot account issues. It includes **19 steps, 11 reference guides and 13 scripts**. Basic terminal and SSH experience helps.
 
-## Download
+**No guide can guarantee that an account will stay active.** We document accounts that were left to expire or suspended alongside active ones. The free project provides documentation and tools, not a server, account or subscription.
 
-- **Latest (always points to the newest build)**: https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/claude-antiban-skill-latest.zip
-- All versions: https://github.com/futureYYY/claude-antiban-skill/releases
+## Orbit dashboard preview
 
-## One line for your AI agent (copy this)
+[![Operations overview — open the timeline](assets/orbit/orbit-overview.webp)](https://tokendock.online/ops#ops-overview)
 
-> Using https://github.com/futureYYY/claude-antiban-skill, set up a stable Claude environment from scratch and walk me through it step by step.
+**December 30, 2026 · 19:04–19:05 Beijing time**. Orbit is part of the managed service, not a feature installed by the free Skill.
 
-Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone the repo and follow it.
+<details>
+<summary>See the account and quota views from the same session</summary>
 
----
+[![Accounts](assets/orbit/orbit-accounts.webp)](https://tokendock.online/ops#ops-accounts)
 
-## Free vs. paid (important)
+[![Quota](assets/orbit/orbit-quota.webp)](https://tokendock.online/ops#ops-quota)
+
+</details>
+
+[Workspace demo](https://tokendock.online/claude-full-chain#sec-usage) · [Orbit timeline](docs/orbit-ops.md) · [All field notes](https://tokendock.online/evidence)
+
+## What you can check
+
+| Question | Where to start | What to compare |
+| --- | --- | --- |
+| Does my environment meet the requirements? | [Environment checks](references/01-server-and-ip.md) | Results and their limitations |
+| Why is my connection behaving differently? | [Networking](references/02-chain-proxy-and-dns.md) · [Browser](references/03-browser-fingerprint.md) | DNS, network and client settings |
+| What changed in my subscription? | [Billing](references/04-account-and-payment.md) · [Lessons learned](references/06-redlines-and-lessons.md) | Receipts, quotas and official notices |
+| Where do commands run? | [Claude Code](references/05-claude-code-remote.md) | Local versus remote permissions |
+
+<a id="start"></a>
+## Quick start
+
+1. [Download the latest ZIP](https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/claude-antiban-skill-latest.zip) or browse [all releases](https://github.com/futureYYY/claude-antiban-skill/releases).
+2. Extract it into its own folder and verify the release manifest. Read [Getting started](00-START-HERE.md) and the [usage rules](AGENTS.md).
+3. Pick a task and check each result against the guide. If the checksums don't match, stop and verify the source rather than replacing the manifest.
+
+**Prompt for your local agent** (Qoder, Cursor, Codex or WorkBuddy)
+
+```text
+Read the guide at https://github.com/futureYYY/claude-antiban-skill. Verify the version and prerequisites, then list the checks relevant to my setup. Ask me before changing system settings or handling payments, verification or credentials.
+```
+
+<details>
+<summary>Install paths, integrity checks and troubleshooting</summary>
+
+- Claude Code: `~/.claude/skills/claude-antiban-2026/`
+- Qoder: `~/.qoder/skills/claude-antiban-2026/`
+- In the extracted release folder, run `sha256sum -c MANIFEST.sha256`. This checks consistency with the manifest, not the origin of the download. Documentation on the main branch may be newer than the release.
+- Follow the [troubleshooting format](references/07-agent-protocol.md). Describe the step, the symptom, what you tried and the help you need. Remove credentials and personal details first.
+
+</details>
+
+<a id="compare"></a>
+## Free vs. paid
 
 | Item | Free (this repo) | Paid (full-chain delivery) |
 |---|---|---|
@@ -41,6 +86,9 @@ Send it to your agent (WorkBuddy / Qoder / Cursor / Codex …). It will clone th
 | Manual | `SKILL.md` / `references/` | Client manual (no technical detail) |
 | Warranty | None | **30 days**: replacement account, or pro-rata refund |
 | Timeline | Your own pace | **10 days** (fastest, excluding queue): 3 days of stable use on our side before delivery + 7 days of client trial; final acceptance if still unbanned |
+
+<details>
+<summary>Permissions, warranty conditions and refund formula</summary>
 
 > In short: **the free edition gets you working; the paid edition is the full service.**
 > The free edition covers the whole server side; the paid edition adds a ready-made account, done-for-you configuration, local file I/O, monitoring and warranty.
@@ -66,18 +114,23 @@ No shared accounts, no multi-user sharing, no bulk account creation; one machine
 Chat content is not collected by default; troubleshooting requires client authorization. Orca file access is scoped to a nominated project directory, not the whole machine.
 The warranty covers policy-driven bans only; bans caused by the client changing credentials, switching environments, sharing, or violating automation rules are not covered.
 
-## What the paid edition looks like: Orbit dashboard timeline
+</details>
 
-The three screenshots from 2026-12-30 19:04–19:05 belong to one point in time (new dashboard UI):
+> **The community trial is separate.** Check the [trial page](https://tokendock.online/benefits/) for invitation rules, expiration and permissions. The trial's all-drive access differs from project-scoped access in a standard delivery.
 
-**Accounts**
-![Accounts](assets/orbit/orbit-accounts.webp)
+<a id="evidence"></a>
+## Field notes
 
-**Quota**
-![Quota](assets/orbit/orbit-quota.webp)
+**Four accounts observed through December 30, 2026:** two active Pro accounts, one Max account that was not renewed, and one suspended Pro account. The dashboard's 100% refers only to the two accounts managed at that moment. It does not represent all four accounts or predict future outcomes.
 
-**Overview**
-![Overview](assets/orbit/orbit-overview.webp)
+- **Active**: us9929 test account (Pro) — alive **19 days** (first authorized 2026-12-11 18:43:32); us4837 own account (Pro) — alive **17 d 20 h** (first authorized 2026-12-12 22:23:37). Both accounts are reported healthy, anomalies 0.
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed, decision upheld)
+- **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
+
+Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
+
+<details>
+<summary>December timeline and usage snapshots</summary>
 
 - **2026-12-30 19:04–19:05 · one snapshot**: 2 managed accounts, 100% survival (19 d / 17 d 20 h); 0 five-hour alarms, 0 weekly alarms (us4837 weekly 24%, us9929 weekly 98%); Claude survival 100% (2/2), token usage 622.93M (+117.3%).
 - **2026-12-25 20:12–20:14**: 2 managed accounts, 100% survival, token usage 121.45M.
@@ -87,9 +140,78 @@ The three screenshots from 2026-12-30 19:04–19:05 belong to one point in time 
 
 Full timeline and screenshots: [docs/orbit-ops.md](docs/orbit-ops.md)
 
----
+</details>
 
-## What's inside
+<details>
+<summary>Archive · November renewal, upgrade recordings and historical usage</summary>
+
+### Subscription log (2026-11-23)
+
+**Around 10 PM on 2026-11-23, the expired Max account was renewed to Pro through Google Play.**
+
+> Ignore the clock in the phone screenshot: the system time zone was switched to match the US.
+
+<p>
+  <a href="assets/proof/renewal-2026-11-23.png" target="_blank"><img src="assets/proof/renewal-2026-11-23.png" alt="Usage page after renewing to Pro via Google Play" width="620" /></a>
+</p>
+
+Screen recording of the whole flow (1 minute, Google Play payment through to Pro activation):
+
+<https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4>
+
+### Account status (updated 2026-12-30)
+
+- **Active**: us9929 test account (Pro) — alive **19 days** (first authorized 2026-12-11 18:43:32); us4837 own account (Pro) — alive **17 d 20 h** (first authorized 2026-12-12 22:23:37). Both accounts are reported healthy, anomalies 0.
+- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed, decision upheld)
+- **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
+
+Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
+
+### Field evidence (2026-11-28 · outdated)
+
+As of 2026-11-28, both accounts are healthy — neither was banned:
+
+- **One Pro was upgraded to Max**; usage reset to 0%
+- **The other Pro is still in use**, weekly quota at **99%**, account fine
+- Neither the desktop nor the server path triggered enforcement
+
+<p>
+  <a href="assets/proof/max-upgraded.png" target="_blank"><img src="assets/proof/max-upgraded.png" alt="Usage after upgrading to Max" width="520" /></a>
+  <a href="assets/proof/pro-week-99.png" target="_blank"><img src="assets/proof/pro-week-99.png" alt="The other Pro at 99% weekly" width="520" /></a>
+</p>
+
+Upgrade screen recording (audio removed, video untouched): release asset [upgrade-to-max-silent.mp4](https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/upgrade-to-max-silent.mp4).
+
+<details><summary>Earlier record (2026-11-23)</summary>
+
+- One **Pro** account went through a renewal (31% weekly; Claude Code 44%)
+- The other account, originally **Max**, was not renewed and showed as **Free**
+
+</details>
+
+<p>
+  <a href="assets/proof/pro-usage-v4.png" target="_blank"><img src="assets/proof/pro-usage-v4.png" alt="Pro account usage" width="520" /></a>
+  <a href="assets/proof/max-to-free-v4.png" target="_blank"><img src="assets/proof/max-to-free-v4.png" alt="Max lapsed to Free" width="400" /></a>
+</p>
+
+> Name and organization ID are blurred; dates and plan status are untouched.
+
+</details>
+
+<a id="docs"></a>
+## Documentation
+
+[Main guide](SKILL.md) · [19-step walkthrough](00-START-HERE.md) · [Agent rules](AGENTS.md) · [All references](references/) · [Related project: Claude environment checks](https://github.com/futureYYY/claude-env-check)
+
+| Topic | Original documents |
+| --- | --- |
+| Server and network | [01 · Server and IP](references/01-server-and-ip.md) · [02 · Network and DNS](references/02-chain-proxy-and-dns.md) |
+| Client and billing | [03 · Browser environment](references/03-browser-fingerprint.md) · [04 · Accounts and payment](references/04-account-and-payment.md) |
+| Workspace and support | [05 · Remote workspace](references/05-claude-code-remote.md) · [06 · Usage limits](references/06-redlines-and-lessons.md) · [07 · Agent reports](references/07-agent-protocol.md) |
+| Optional reading | [09 · Mobile](references/09-mobile.md) · [10 · Quotas](references/10-quota-switching.md) · [11 · Network topology](references/11-adspower-two-hop-relay.md) · [12 · Desktop and mobile](references/12-clash-desktop-and-phone.md) |
+
+<details>
+<summary>Original file and script index</summary>
 
 ```
 claude-antiban-2026/
@@ -110,142 +232,65 @@ claude-antiban-2026/
 │   └── 12-clash-desktop-and-phone.md Desktop/phone Clash current setups (reference)
 ├── scripts/                        13 runnable scripts
 ├── assets/                         QR codes (qr/) and proof screenshots (proof/)
-└── MANIFEST.sha256                 Integrity manifest (39 files)
+└── MANIFEST.sha256                 Integrity manifest
 ```
-
----
-
-## Recommended tool
-
-<a href="https://www.adspower.net/share/IlXV6l" target="_blank"><img src="https://app-global.adspower.net/static/jpg/reward_post_1_CN.DotqRIAo.jpg" alt="AdsPower" width="100%" /></a>
-
-> Used by the author in practice; registering through the link above helps keep this project updated.
-
-## How to use
-
-**Option 1 — hand it to an AI (recommended)**
-
-Give the folder to WorkBuddy / Qoder / Cursor / Codex and say the one-liner above. The agent reads `AGENTS.md` first, then runs Steps 1→19 from `00-START-HERE.md`. You only show up for payments, SMS verification, ID documents, and UAC prompts.
-
-**In practice**: nothing is installed locally — a coding agent such as Qoder sends commands over SSH to the Claude instance running on the server.
-
-**Option 2 — do it yourself**
-
-1. Read `00-START-HERE.md`, follow the steps in order
-2. Each step tells you what to do, how long it takes, what you should see, and where to look when stuck
-3. Principles and criteria live in `references/`
-
-**Install location**
-
-- Claude Code: `~/.claude/skills/claude-antiban-2026/`
-- Qoder: `~/.qoder/skills/claude-antiban-2026/`
-
----
-
-## Update 2026-12-08
-
-- **2026.12.08.2 · tighter two-server setup**: no SOCKS listener on the relay; browsers use `ssh -N -f` with a `nologin` user `webjump` plus iptables UID redirects, and DNS also exits via the US. Key-only, no open SOCKS on the box; adds pitfalls for `ClearAllForwardings` swallowing `-D`, 1080/1081 being taken by Clash/mihomo, and empty Windows DACLs
-- New **desktop/phone Clash setups**: Clash Verge Rev injects nodes via a profile script (`dialer-proxy`, TUN exclusions, DNS); CMFA has two profiles (Japan→US chain / KR SS) with adb import
-- Phone acceptance: exit IP, all-US DNS, no WebRTC leaks, server-side source is the relay IP
-- Pitfalls: same-named profiles both show "active", imports that are never activated, editing generated `clash-verge.yaml`
-- **Choice**: use Shadowsocks (`-F=ss://…`) for all server-to-server / cross-border upstreams, never plaintext SOCKS5; do not run a SOCKS listener on the relay
-- See `references/12-clash-desktop-and-phone.md` and `references/11-adspower-two-hop-relay.md` §5b
-
-## Update 2026-12-07
-
-- New **two-server chain (Phase 12)**: AdsPower connects to a relay server (Korea/Hong Kong/Japan) via **SSH**; the relay transparently forwards the dedicated account's traffic to the US exit, so **no local Clash is needed**
-- DNS is also sent from the US via unbound `tcp-upstream`, avoiding "US IP but relay-country DNS"
-- Acceptance: US exit IP, all-US DNS, no WebRTC candidates (disabled + `--disable-quic`), and the US server only sees the relay IP
-- Pitfalls: AdsPower's own checker false failures, `ufw limit` silently dropping browser concurrency, plain SOCKS5 resets across borders, cloud firewall vs UFW being two layers
-- See `references/11-adspower-two-hop-relay.md`
-
-## Update 2026-11-24
-
-- Multi-account quota rotation: two Pro accounts hand off automatically at 10–20% remaining
-- **Weekly floor 13%**: an account with <=13% weekly quota left is unusable regardless of 5h; floor persisted
-- 5h only selects which account to use (X=10–20 random)
-- Floor hit switches immediately (dwell bypassed); waiting compares weekly reset +30–60 min against the other account's 5h reset +10–30 min
-- New `scripts/quota-guard2-selftest.sh` (11 assertions)
-- Resume sends "继续" only to unfinished sessions, sequentially, 5–10 s apart
-- Restarts preserve the original `--model / --effort`
-- See `references/10-quota-switching.md` and `scripts/quota-guard2.sh`
-
-## Subscription log (2026-11-23)
-
-**Around 10 PM on 2026-11-23, the expired Max account was renewed to Pro through Google Play.**
-
-> Ignore the clock in the phone screenshot: the system time zone was switched to match the US.
-
-<p>
-  <a href="assets/proof/renewal-2026-11-23.png" target="_blank"><img src="assets/proof/renewal-2026-11-23.png" alt="Usage page after renewing to Pro via Google Play" width="620" /></a>
-</p>
-
-Screen recording of the whole flow (1 minute, Google Play payment through to Pro activation):
-
-https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4
-
-## Account status (updated 2026-12-30)
-
-- **Active**: us9929 test account (Pro) — alive **19 days** (first authorized 2026-12-11 18:43:32); us4837 own account (Pro) — alive **17 d 20 h** (first authorized 2026-12-12 22:23:37). Both accounts are reported healthy, anomalies 0.
-- **Stopped**: the old Max lapsed (not renewed); the old Pro was revoked on 2026-12-09 (subscription OAuth used as an API backend + datacenter IP + quota-maxing automation; no web chat before the ban — Claude Code 100% / Chats 0%; appeal filed, decision upheld)
-- **Do not run automation**: don't use a subscription account as an API backend — no unattended `claude -p` loops, no maxing out quotas, no hopping between web / local / server environments
-
-Full ban email + Chinese translation + details: <https://tokendock.online/evidence#status>
-
-## Field evidence (2026-11-28 · outdated)
-
-As of 2026-11-28, both accounts are healthy — neither was banned:
-
-- **One Pro was upgraded to Max**; usage reset to 0%
-- **The other Pro is still in use**, weekly quota at **99%**, account fine
-- Neither the desktop nor the server path triggered enforcement
-
-<p>
-  <a href="assets/proof/max-upgraded.png" target="_blank"><img src="assets/proof/max-upgraded.png" alt="Usage after upgrading to Max" width="520" /></a>
-  <a href="assets/proof/pro-week-99.png" target="_blank"><img src="assets/proof/pro-week-99.png" alt="The other Pro at 99% weekly" width="520" /></a>
-</p>
-
-Upgrade screen recording (audio removed, video untouched): release asset `upgrade-to-max-silent.mp4`.
-
-<details><summary>Earlier record (2026-11-23)</summary>
-
-- One **Pro** account went through a renewal (31% weekly; Claude Code 44%)
-- The other account, originally **Max**, was not renewed and showed as **Free**
 
 </details>
 
-<p>
-  <a href="assets/proof/pro-usage-v4.png" target="_blank"><img src="assets/proof/pro-usage-v4.png" alt="Pro account usage" width="520" /></a>
-  <a href="assets/proof/max-to-free-v4.png" target="_blank"><img src="assets/proof/max-to-free-v4.png" alt="Max lapsed to Free" width="400" /></a>
-</p>
+## Release notes
 
-> Name and organization ID are blurred; dates and plan status are untouched.
+The three most recent releases were published on December 22, 2026. The December 30 dashboard snapshots are a documentation update, not a new bundle.
 
-## Important update (2026-11)
+- [v2026.12.22.2](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22.2) · Aligned server terminology and website metadata.
+- [v2026.12.22.1](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22.1) · Clarified the dedicated machine, environment and account per client.
+- [v2026.12.22](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22) · Documented a minimum ten-day delivery period, excluding the queue.
 
-Anthropic tightened risk control. Accounts topped up via **third-party resellers + iOS in-app purchase** now fail to credit noticeably more often; even when it works, the subscription is tied to someone else's payment chain, and a chargeback can kill both the subscription and the account.
+[All releases](https://github.com/futureYYY/claude-antiban-skill/releases) · [Documentation history](https://github.com/futureYYY/claude-antiban-skill/commits/main/)
 
-Two relatively safe routes:
+<a id="faq"></a>
+## FAQ
 
-1. **Your own Visa / Mastercard + Google Play** — on a phone, set the Play payment region to Japan, bind your own card, install Claude from Google Play, then subscribe in-app
-2. **Buy a ready-made account** — only ones whose email can be changed and rebound; change password and recovery email the next day after a full 24 hours
+<details><summary>Does passing the checks guarantee continued access?</summary>
 
-See `references/04-account-and-payment.md`.
+No. A check describes the environment at a particular time. Platform rules can change. The field notes include a suspension and its unsuccessful appeal.
 
----
+</details>
 
-## Integrity check
+<details><summary>Are AdsPower and paid services required?</summary>
 
-```bash
-cd claude-antiban-2026
-sha256sum -c MANIFEST.sha256
-```
+No. The guide is free. The partner offer is optional and is not a Claude Pro subscription.
 
-All `OK` means untouched. Any `FAILED` means the files were modified — re-download from [GitHub Releases](https://github.com/futureYYY/claude-antiban-skill/releases).
+</details>
 
----
+<details><summary>Can the free edition change files on my computer?</summary>
 
-## Support the work
+Claude Code runs on a server in the free setup. A workspace with local file access requires separate authorization. Check the scope and how to disable it before granting access.
+
+</details>
+
+<details><summary>How do I read the five-hour and weekly quotas?</summary>
+
+They are independent windows. Check the sample time, remaining percentage and reset time for each. The screenshots are historical, not a live quota feed.
+
+</details>
+
+## Support the project
+
+[Star the repository](https://github.com/futureYYY/claude-antiban-skill) or [open an issue](https://github.com/futureYYY/claude-antiban-skill/issues). For documentation changes, include the location, problem, suggested revision and how to verify it. Never include credentials.
+
+[Website](https://tokendock.online/) · [Contact](https://tokendock.online/contact) · WeChat `future_qyf` · [MIT license](LICENSE)
+
+<details>
+<summary>Partner offer · Original AdsPower poster</summary>
+
+[![AdsPower partner offer: 10 environments for one week](assets/partner/adspower-reward.jpg)](https://www.adspower.net/share/IlXV6l)
+
+</details>
+
+<details>
+<summary>Contact the author and leave a voluntary tip</summary>
+
+### Support the work
 
 Making this skill took real effort. If it helps you, you're welcome to leave a tip — any amount, entirely voluntary.
 
@@ -256,7 +301,7 @@ Making this skill took real effort. If it helps you, you're welcome to leave a t
 
 ---
 
-## Contact & services
+### Contact & services
 
 Add me on WeChat to talk about the full anti-ban chain. I also provide **paid** end-to-end setup and single-step delivery services.
 
@@ -266,9 +311,9 @@ More notes and field records: https://tokendock.online/
 
 <p><img src="assets/qr/wechat-friend.png" alt="WeChat QR" width="300" /></p>
 
----
+</details>
 
-## Boundaries
+## Boundaries and license
 
 - This skill is **completely free and open source**. Tips are voluntary and do not constitute purchase of any service; one-on-one services are discussed separately.
 - Prices mentioned in the docs are **market references** and fluctuate; services quoted separately.
@@ -276,6 +321,6 @@ More notes and field records: https://tokendock.online/
 
 ---
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE). Please credit the author when redistributing.

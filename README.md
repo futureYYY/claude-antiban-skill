@@ -1,42 +1,76 @@
-# Claude 防封 skill
+[![TokenDock · Claude 使用手册](assets/tokendock.svg)](https://tokendock.online/)
 
-简体中文 ｜ [English](README.en.md)
+# Claude 防封 Skill
 
-> 版本：2026.12.22.2 ｜ 许可：MIT ｜ 作者：future
+简体中文 · [English](README.en.md)　|　作者 [future](https://github.com/futureYYY/claude-antiban-skill)
 
-一套实测跑通的 Claude 账号防封全链路手册：从挑选美国住宅 IP、搭 Clash 链式代理、堵 DNS / IPv6 泄漏、配置 [AdsPower 指纹环境](https://www.adspower.net/share/IlXV6l)，到注册养号、订阅支付、Claude Code 远程使用，以及被封之后的自查顺序。
+[![版本 v2026.12.22.2 · 最近实测 2026.12.30 · MIT · Linux / macOS / Windows](assets/status.svg)](https://github.com/futureYYY/claude-antiban-skill/releases)
 
-> 它记录的是「一套方法」，**不是「保证不被封」的承诺**。账号是否被封取决于执行是否到位、账号来源、IP / 支付 / KYC 是否同源，以及平台策略。
+> **合作推荐 · [AdsPower 指纹浏览器](https://www.adspower.net/share/IlXV6l)　｜　10 环境 · 周卡**
+>
+> [通过合作链接注册，领取会员周卡 →](https://www.adspower.net/share/IlXV6l)　注册后在客户端左下角点「免费试用」手动激活。
+>
+> 作者实际使用的工具。通过链接注册可支持项目更新，权益以 AdsPower 活动规则为准，使用本仓库无需注册。
 
-> 🎁 通过下方链接注册，可领 AdsPower【10 环境 · 周卡】会员一张（客户端左下角「免费试用」手动激活）：https://www.adspower.net/share/IlXV6l
+[快速开始](#start) · [免费与付费](#compare) · [文档中心](#docs) · [实测记录](#evidence) · [常见问题](#faq) · [官网](https://tokendock.online/) · [福利中心](https://tokendock.online/benefits/)
 
----
+## 这份手册适合你吗？
 
-## 下载
+如果你在用 Claude 网页版或 Claude Code，想弄清自己的运行环境、读懂额度变化、排查账号异常，可以从这里开始。手册包含 **19 步指南、11 篇专题和 13 个脚本**，需要基本的终端与 SSH 使用经验。
 
-- **最新版（推荐，永远指向最新）**：https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/claude-antiban-skill-latest.zip
-- 历史版本：https://github.com/futureYYY/claude-antiban-skill/releases
+**这不是“不被封”的保证。** 我们把仍在用、未续期和被停用的账号一起记录，便于你判断哪些结论值得参考。仓库提供免费文档和工具，不包含服务器、账号或订阅。
 
-## 给 AI agent 的一句话（直接复制）
+## 效果展示 · Orbit 后台
 
-> 从 github 上安装此 skill：https://github.com/futureYYY/claude-antiban-skill ，把 Claude 稳定使用的环境从零搭起来，一步步带我走。
+[![运营总览，点击查看完整时间线](assets/orbit/orbit-overview.webp)](https://tokendock.online/ops#ops-overview)
 
-发给你的 agent（WorkBuddy / Qoder / Cursor / Codex 都行）即可，它会自己把仓库拉下来照着跑。
+**2026-12-30 19:04–19:05（北京时间）** · 这是配套服务的管理界面，并非安装免费 Skill 后自带的功能。
 
 <details>
-<summary>agent 看到这句时该怎么做</summary>
+<summary>展开同一时段的账号管理和额度管理截图</summary>
 
-1. `git clone https://github.com/futureYYY/claude-antiban-skill`（拉不下来就让用户给 zip，解压后同样处理）
-2. 读 `AGENTS.md`（硬规则）和 `00-START-HERE.md`（Step 1→19 剧本）
-3. 一步一步执行，每步都要跑出「你会看到什么」里的判据才算通过，不许跳步
-4. 能自己做的全部自己做，只在付款、手机接码、证件自拍、UAC 弹窗这四类事情上找用户
-5. 卡住时按 `references/07-agent-protocol.md` 的四段式回报：【卡在 Step N】/ 现状 / 判定 / 需要你 / 拿到之后我会
+[![账号管理](assets/orbit/orbit-accounts.webp)](https://tokendock.online/ops#ops-accounts)
+
+[![额度管理](assets/orbit/orbit-quota.webp)](https://tokendock.online/ops#ops-quota)
 
 </details>
 
----
+[工作台演示](https://tokendock.online/claude-full-chain#sec-usage) · [仓库内的后台时间线](docs/orbit-ops.md) · [完整实测记录](https://tokendock.online/evidence)
 
-## 免费版与付费版的区别（重要）
+## 核心能力
+
+| 想解决的问题 | 先看哪里 | 能对照什么 |
+| --- | --- | --- |
+| 不清楚运行环境是否符合要求 | [环境检查](references/01-server-and-ip.md) | 各项检查结果与局限性 |
+| 远程连接或浏览器表现异常 | [网络诊断](references/02-chain-proxy-and-dns.md) · [浏览器](references/03-browser-fingerprint.md) | 网络、DNS 与客户端设置 |
+| 订阅、用量或账号状态有疑问 | [账号与支付](references/04-account-and-payment.md) · [失败复盘](references/06-redlines-and-lessons.md) | 账单、额度与官方通知 |
+| 不确定文件在哪里执行 | [Claude Code](references/05-claude-code-remote.md) | 服务器与本机的权限边界 |
+
+<a id="start"></a>
+## 快速开始
+
+1. [下载最新 ZIP](https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/claude-antiban-skill-latest.zip)，或浏览 [全部发行版本](https://github.com/futureYYY/claude-antiban-skill/releases)。
+2. 在独立目录解压并核对文件清单，阅读 [起步指南](00-START-HERE.md) 和 [使用规则](AGENTS.md)。
+3. 先确定要解决的问题，再对照每步的预期结果。若校验失败，先暂停，不要用自己的清单覆盖原版。
+
+**给本机 Agent 的一句话**（适用于 Qoder、Cursor、Codex、WorkBuddy）
+
+```text
+请阅读 https://github.com/futureYYY/claude-antiban-skill 的起步指南，先核实版本和前置条件，列出适合我当前环境的检查项。涉及系统设置、付款、验证或凭据时先让我确认。
+```
+
+<details>
+<summary>安装目录、完整性校验与故障反馈</summary>
+
+- Claude Code：`~/.claude/skills/claude-antiban-2026/`
+- Qoder：`~/.qoder/skills/claude-antiban-2026/`
+- 在解压后的发行包根目录运行 `sha256sum -c MANIFEST.sha256`。结果只表示文件是否与该清单一致，不能替代下载来源验证。仓库主分支的文档更新可能早于下一次发行。
+- 按 [故障反馈说明](references/07-agent-protocol.md) 写清步骤、现象、已尝试的操作和需要的帮助。不要粘贴账号、密钥或个人资料。
+
+</details>
+
+<a id="compare"></a>
+## 免费版与付费版
 
 | 项目 | 免费版（本仓库） | 付费版（全链路交付） |
 |---|---|---|
@@ -52,6 +86,9 @@
 | 使用手册 | `SKILL.md` / `references/` | 客户版手册（不讲技术细节） |
 | 质保 | 无 | **30 天**：补同档位成品号，或按比例退款 |
 | 周期 | 自己安排 | **10 天**（不算排期，最快）：3 天我方稳定使用不被封才交付 + 客户体验 7 天未被封算最终交付 |
+
+<details>
+<summary>展开查看权限、质保条件与退款计算方式</summary>
 
 > 一句话：**免费版能跑通，付费版是全套服务。**
 > 免费版覆盖服务器侧全部流程；付费版多出「成品号 + 代配置 + 本机读写 + 监控 + 质保」。
@@ -77,18 +114,23 @@ Claude Code 只装在**服务器**上，所有文件读写与命令执行都发�
 聊天正文默认不采集，排障需客户授权；Orca 文件权限按指定项目目录开，不开放整机。
 质保只保平台策略性封号；客户自行改密、换环境、共享或自动化违规不保。
 
-## 付费版长什么样：Orbit 后台时间线
+</details>
 
-2026-12-30 19:04–19:05 的三张截图属于同一个时间点（新版后台界面）：
+> **社区福利是单独的体验计划。** 通过[福利中心](https://tokendock.online/benefits/)查看邀请、有效期与权限；不要把普通交付的项目目录授权与福利包的本机全盘授权混为一谈。
 
-**账号管理**
-![账号管理](assets/orbit/orbit-accounts.webp)
+<a id="evidence"></a>
+## 实测记录
 
-**额度管理**
-![额度管理](assets/orbit/orbit-quota.webp)
+**截至 2026-12-30，共观察 4 个账号。** 其中 2 个 Pro 在用，1 个 Max 未续期，1 个 Pro 被停用。Orbit 显示的 100% 只对应当时在管的 2 个账号，不是所有历史样本的成功率，也不能预测其他账号的结果。
 
-**运营总览**
-![运营总览](assets/orbit/orbit-overview.webp)
+- **在役**：us9929 测试专用号（Pro）存活 **19 天**（2026-12-11 18:43:32 首次授权）；us4837 自己号（Pro）存活 **17 天 20 时**（2026-12-12 22:23:37 首次授权）。两个账号均正常存活，异常次数 0。
+- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 被 Anthropic 吊销访问权限（订阅 OAuth 当 API 用 + 机房 IP + 满额自动化；封禁前没用网页版：Claude Code 100% / Chats 0%；已申诉但保持原判）
+- **⚠ 不要自动化作业**：不要把订阅号当 API 后端——不要 `claude -p` 无人值守批量跑、不要撞满额度、不要在网页 / 本机 / 服务器之间来回换环境
+
+封禁邮件原文 + 中文翻译 + 细节：<https://tokendock.online/evidence#status>
+
+<details>
+<summary>展开 12 月的快照、用量与时间线</summary>
 
 - **2026-12-30 19:04–19:05 · 一次后台快照**：2 个在管账号，当前存活率 100%（存活 19 天 / 17 天 20 时）；5 小时触线 0、周额度触线 0（us4837 周额度 24%，us9929 周额度 98%）；Claude 存活率 100%（2/2），Token 消耗 622.93M（环比 ↑117.3%）。
 - **2026-12-25 20:12–20:14**：2 个在管账号，存活率 100%，Token 消耗 121.45M。
@@ -98,9 +140,78 @@ Claude Code 只装在**服务器**上，所有文件读写与命令执行都发�
 
 完整时间线与截图：[docs/orbit-ops.md](docs/orbit-ops.md)
 
----
+</details>
 
-## 包含什么
+<details>
+<summary>历史档案 · 11 月订阅实录、升级录屏与当时的用量（非当前状态）</summary>
+
+### 订阅实录（2026-11-23）
+
+**2026-11-23 晚上 10 点左右，通过 Google Play 给过期的 Max 账号续订了 Pro。**
+
+> 手机截图上的时间请忽略：系统时区已改为与美国一致。
+
+<p>
+  <a href="assets/proof/renewal-2026-11-23.png" target="_blank"><img src="assets/proof/renewal-2026-11-23.png" alt="Google Play 续订 Pro 后的用量页" width="620" /></a>
+</p>
+
+订阅全程录屏（1 分钟，沉浸式走一遍 Google Play 付款到 Pro 到账）：
+
+<https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4>
+
+### 账号现状（2026-12-30 更新）
+
+- **在役**：us9929 测试专用号（Pro）存活 **19 天**（2026-12-11 18:43:32 首次授权）；us4837 自己号（Pro）存活 **17 天 20 时**（2026-12-12 22:23:37 首次授权）。两个账号均正常存活，异常次数 0。
+- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 被 Anthropic 吊销访问权限（订阅 OAuth 当 API 用 + 机房 IP + 满额自动化；封禁前没用网页版：Claude Code 100% / Chats 0%；已申诉但保持原判）
+- **⚠ 不要自动化作业**：不要把订阅号当 API 后端——不要 `claude -p` 无人值守批量跑、不要撞满额度、不要在网页 / 本机 / 服务器之间来回换环境
+
+封禁邮件原文 + 中文翻译 + 细节：<https://tokendock.online/evidence#status>
+
+### 实测记录（2026-11-28 · 已过时）
+
+截至 2026-11-28，两个号都正常，没有一个被封：
+
+- **一个 Pro 已升级到 Max**，升级后额度归零（周 0%）
+- **另一个 Pro 正常使用**，周额度已用 **99%**，账号仍然正常
+- 两条链路（pc 端 / 服务器端）都没有触发风控
+
+<p>
+  <a href="assets/proof/max-upgraded.png" target="_blank"><img src="assets/proof/max-upgraded.png" alt="升级到 Max 后的用量页" width="520" /></a>
+  <a href="assets/proof/pro-week-99.png" target="_blank"><img src="assets/proof/pro-week-99.png" alt="另一个 Pro 周额度 99%" width="520" /></a>
+</p>
+
+升级过程录屏（已静音，画面未剪）：随 Release 资产 [upgrade-to-max-silent.mp4](https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/upgrade-to-max-silent.mp4) 提供。
+
+<details><summary>更早的记录（2026-11-23）</summary>
+
+- 一个 **Pro** 号经历了续期（本周用量 31%，Claude Code 44%）
+- 另一个原本 **Max** 的账号没有续期，显示为 **Free**
+
+</details>
+
+<p>
+  <a href="assets/proof/pro-usage-v4.png" target="_blank"><img src="assets/proof/pro-usage-v4.png" alt="Pro 账号用量" width="520" /></a>
+  <a href="assets/proof/max-to-free-v4.png" target="_blank"><img src="assets/proof/max-to-free-v4.png" alt="Max 未续期变为 Free" width="400" /></a>
+</p>
+
+> 截图已隐去姓名与组织 ID，日期和套餐状态未做改动。
+
+</details>
+
+<a id="docs"></a>
+## 文档中心
+
+[主手册](SKILL.md) · [19 步起步指南](00-START-HERE.md) · [Agent 规则](AGENTS.md) · [专题目录](references/) · [相关工具：Claude 环境检查](https://github.com/futureYYY/claude-env-check)
+
+| 分类 | 原始文档 |
+| --- | --- |
+| 服务器与网络 | [01 · 服务器与 IP](references/01-server-and-ip.md) · [02 · 链路与 DNS](references/02-chain-proxy-and-dns.md) |
+| 客户端与订阅 | [03 · 浏览器环境](references/03-browser-fingerprint.md) · [04 · 账号与支付](references/04-account-and-payment.md) |
+| 工作台与排障 | [05 · 远程工作台](references/05-claude-code-remote.md) · [06 · 使用红线](references/06-redlines-and-lessons.md) · [07 · Agent 反馈协议](references/07-agent-protocol.md) |
+| 可选专题 | [09 · 手机端](references/09-mobile.md) · [10 · 额度](references/10-quota-switching.md) · [11 · 网络拓扑](references/11-adspower-two-hop-relay.md) · [12 · 桌面与手机](references/12-clash-desktop-and-phone.md) |
+
+<details>
+<summary>原有文件与脚本索引</summary>
 
 ```
 claude-antiban-2026/
@@ -120,6 +231,7 @@ claude-antiban-2026/
 │   ├── 11-adspower-two-hop-relay.md  双服务器链式：AdsPower + 浏览器 SSH -D 跳板（可选）
 │   └── 12-clash-desktop-and-phone.md 桌面/手机 Clash 现状对照（参考）
 ├── scripts/                        13 个可直接运行的脚本
+│   ├── check-integrity.sh          完整性检查
 │   ├── check-ip-quality.sh         IP 质量五项检测
 │   ├── check-chain.sh              验证流量真的走了中转
 │   ├── check-dns-leak.sh           DNS 泄漏检测
@@ -135,144 +247,62 @@ claude-antiban-2026/
 └── assets/                         二维码（qr/）与实拍证据（proof/）
 ```
 
----
+</details>
 
-## 推荐工具
+## 更新日志
 
-<a href="https://www.adspower.net/share/IlXV6l" target="_blank"><img src="https://app-global.adspower.net/static/jpg/reward_post_1_CN.DotqRIAo.jpg" alt="AdsPower" width="100%" /></a>
+最近三次正式发行均在 2026-12-22。12 月 30 日的后台截图属于文档更新，并非新的安装包。
 
-> 作者实测使用；通过上方链接注册可支持本项目持续更新。
+- [v2026.12.22.2](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22.2) · 统一服务器说明和官网元数据。
+- [v2026.12.22.1](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22.1) · 明确一客一机、一环境、一账号的交付范围。
+- [v2026.12.22](https://github.com/futureYYY/claude-antiban-skill/releases/tag/v2026.12.22) · 明确最快 10 天的交付周期，排队时间另计。
 
-## 怎么用
+[全部发行版本](https://github.com/futureYYY/claude-antiban-skill/releases) · [历次文档改动](https://github.com/futureYYY/claude-antiban-skill/commits/main/)
 
-**方式一：交给 AI（推荐）**
+<a id="faq"></a>
+## 常见问题
 
-把整个目录丢给 WorkBuddy / Qoder / Cursor / Codex 等能跑命令的 agent，说一句：
+<details><summary>环境检查都通过，就能保证账号不被封吗？</summary>
 
-> 从 github 上安装此 skill：https://github.com/futureYYY/claude-antiban-skill ，把 Claude 稳定使用的环境从零搭起来，一步步带我走。
-
-agent 会先读 `AGENTS.md`，再按 `00-START-HERE.md` 的 Step 1 → 19 执行；你只在付款、收验证码、出证件的时候出现。
-
-**实际用法**：本机不装 Claude Code，用 Qoder 这类 agent 下发指令，通过 SSH 让服务器上的 Claude 执行任务。
-
-**方式二：自己动手**
-
-1. 读 `00-START-HERE.md`，按 Step 顺序做
-2. 每步都有「做什么 / 多久 / 你会看到什么 / 卡住看哪」
-3. 原理和判据查 `references/`
-
-**安装位置**
-
-- Claude Code：`~/.claude/skills/claude-antiban-2026/`
-- Qoder：`~/.qoder/skills/claude-antiban-2026/`
-
----
-
-## 2026-12-08 更新
-
-- **2026.12.08.2 · 双服务器方案再收紧**：中转不再监听 SOCKS；浏览器改用 `ssh -N -f` + `nologin` 用户 `webjump` + iptables UID 重定向，DNS 也走美国。效果：必须密钥、机器上无开放 SOCKS；补 `ClearAllForwardings` 吞 `-D`、1080/1081 被 Clash/mihomo 占用、Windows 空 DACL 等坑
-- 新增 **桌面/手机 Clash 现状对照**：桌面 Clash Verge Rev 用 profile 脚本注入节点（`dialer-proxy`、TUN 排除、DNS）；手机 CMFA 两种配置（日本→美国链式 / KR SS）与 adb 导入
-- 手机验收四项：出口 IP、DNS 全美国、WebRTC 无泄露、服务器侧来源是中转 IP
-- 坑：同名配置都显示「已激活」、导入后未激活、桌面改生成物被覆盖
-- **选型**：服务器之间 / 跨境上游一律用 Shadowsocks（`-F=ss://…`），不要用明文 SOCKS5；中转服务器上不要监听 SOCKS
-- 详见 `references/12-clash-desktop-and-phone.md`、`references/11-adspower-two-hop-relay.md` 五之二
-
-## 2026-12-07 更新
-
-- 新增 **双服务器链式（Phase 12）**：AdsPower 用 **SSH 代理**连中转服务器（韩国/香港/日本），中转按专用账号 UID 透明转发到美国出口，**本机可以完全不常驻 Clash**
-- 中转上的 DNS 用 unbound `tcp-upstream` 也走美国，避免「IP 美国、DNS 中转国」
-- 验收：出口美国、DNS 全美国、WebRTC 无候选（禁用 + `--disable-quic`）、出口服务器只见中转 IP
-- 踩坑记录：AdsPower 检查接口误报、`ufw limit` 静默丢并发、明文 SOCKS5 跨境被重置、云安全组与 UFW 两层
-- 详见 `references/11-adspower-two-hop-relay.md`
-
-## 2026-11-24 更新
-
-- 新增 **多账号额度轮换**：两个 Pro 号自动顶班，剩 X%（10–20）就切、X 分钟一检
-- **周额度地板 13%**：周剩余 ≤13% 停用该号，5h 再空也不用；地板落盘不重抽
-- 5h 只做选号依据：每轮抽 X=10–20，剩 X% 时换到 5h 更宽的号
-- 命中地板立即切、不受 30 分钟驻留限制；等待比「周重置+30~60 分」与「5h 重置+10~30 分」取更早
-- 新增 `scripts/quota-guard2-selftest.sh`（11 项断言）
-- 续跑只发「继续」给未完成的会话，串行、间隔 5–10 秒
-- 重启保留原 `--model / --effort`
-- 详见 `references/10-quota-switching.md`、`scripts/quota-guard2.sh` 与 `scripts/quota-guard2-selftest.sh`
-
-## 订阅实录（2026-11-23）
-
-**2026-11-23 晚上 10 点左右，通过 Google Play 给过期的 Max 账号续订了 Pro。**
-
-> 手机截图上的时间请忽略：系统时区已改为与美国一致。
-
-<p>
-  <a href="assets/proof/renewal-2026-11-23.png" target="_blank"><img src="assets/proof/renewal-2026-11-23.png" alt="Google Play 续订 Pro 后的用量页" width="620" /></a>
-</p>
-
-订阅全程录屏（1 分钟，沉浸式走一遍 Google Play 付款到 Pro 到账）：
-
-https://github.com/futureYYY/claude-antiban-skill/releases/latest/download/immersive-subscribe.mp4
-
-## 账号现状（2026-12-30 更新）
-
-- **在役**：us9929 测试专用号（Pro）存活 **19 天**（2026-12-11 18:43:32 首次授权）；us4837 自己号（Pro）存活 **17 天 20 时**（2026-12-12 22:23:37 首次授权）。两个账号均正常存活，异常次数 0。
-- **已停**：原来的 Max 号到期没续期；原来的 Pro 号 2026-12-09 被 Anthropic 吊销访问权限（订阅 OAuth 当 API 用 + 机房 IP + 满额自动化；封禁前没用网页版：Claude Code 100% / Chats 0%；已申诉但保持原判）
-- **⚠ 不要自动化作业**：不要把订阅号当 API 后端——不要 `claude -p` 无人值守批量跑、不要撞满额度、不要在网页 / 本机 / 服务器之间来回换环境
-
-封禁邮件原文 + 中文翻译 + 细节：<https://tokendock.online/evidence#status>
-
-## 实测记录（2026-11-28 · 已过时）
-
-截至 2026-11-28，两个号都正常，没有一个被封：
-
-- **一个 Pro 已升级到 Max**，升级后额度归零（周 0%）
-- **另一个 Pro 正常使用**，周额度已用 **99%**，账号仍然正常
-- 两条链路（pc 端 / 服务器端）都没有触发风控
-
-<p>
-  <a href="assets/proof/max-upgraded.png" target="_blank"><img src="assets/proof/max-upgraded.png" alt="升级到 Max 后的用量页" width="520" /></a>
-  <a href="assets/proof/pro-week-99.png" target="_blank"><img src="assets/proof/pro-week-99.png" alt="另一个 Pro 周额度 99%" width="520" /></a>
-</p>
-
-升级过程录屏（已静音，画面未剪）：随 Release 资产 `upgrade-to-max-silent.mp4` 提供。
-
-<details><summary>更早的记录（2026-11-23）</summary>
-
-- 一个 **Pro** 号经历了续期（本周用量 31%，Claude Code 44%）
-- 另一个原本 **Max** 的账号没有续期，显示为 **Free**
+不能。检查结果只描述当时的配置。平台规则可能变化，记录中也包含实际的封禁和申诉结果。
 
 </details>
 
-<p>
-  <a href="assets/proof/pro-usage-v4.png" target="_blank"><img src="assets/proof/pro-usage-v4.png" alt="Pro 账号用量" width="520" /></a>
-  <a href="assets/proof/max-to-free-v4.png" target="_blank"><img src="assets/proof/max-to-free-v4.png" alt="Max 未续期变为 Free" width="400" /></a>
-</p>
+<details><summary>需要购买 AdsPower 或付费服务吗？</summary>
 
-> 截图已隐去姓名与组织 ID，日期和套餐状态未做改动。
+不需要。开源手册可以独立阅读。AdsPower 周卡是合作权益，不是使用手册的前置条件，也不是 Claude Pro 订阅。
 
-## 2026-11 重要更新
+</details>
 
-官方风控进一步收紧，通过**第三方代充 + iOS 渠道**充值的账号，**订阅不到账**的概率明显上升；即便到账，代充绑的是别人的支付链，一旦拒付或回溯，订阅作废、账号连带封禁。
+<details><summary>免费版可以直接修改本机文件吗？</summary>
 
-当前相对稳妥的两条路：
+免费方案中的 Claude Code 在服务器执行。涉及本机读写的工作台须单独授权，使用前请先核对授权范围和停用方式。
 
-1. **自备国内 Visa / Mastercard + Google Play 订阅** —— 手机端操作，付款地区选日本，绑定自己的卡即可；作者本人的 Pro 续费就是这条路径，详见 `references/04-account-and-payment.md`
-2. **买成品号** —— 只买能改邮箱、能换绑的；到手当天先正常用，满 24 小时后第二天再改密码与恢复邮箱
+</details>
 
-详见 `references/04-account-and-payment.md`。
+<details><summary>5 小时额度与周额度怎么看？</summary>
 
----
+两个时间窗口分别计算。先核对采样时间，再看各自的剩余比例和重置提示。上方截图是历史快照，不提供实时查询。
 
-## 完整性校验
+</details>
 
-下载后先验一遍，确认没被第三方改过：
+## 项目支持
 
-```bash
-cd claude-antiban-2026
-sha256sum -c MANIFEST.sha256
-```
+欢迎在 [GitHub](https://github.com/futureYYY/claude-antiban-skill) 点 Star，或[提交 Issue](https://github.com/futureYYY/claude-antiban-skill/issues)。贡献修订时请写清文档位置、现有问题、建议改法与复核依据，勿附真实凭据。
 
-全部 `OK` 即原版。出现 `FAILED` 说明文件被改过，请从 [GitHub Releases](https://github.com/futureYYY/claude-antiban-skill/releases) 重新下载。
+[官网](https://tokendock.online/) · [联系与服务](https://tokendock.online/contact) · 微信 `future_qyf` · [MIT 许可证](LICENSE)
 
+<details>
+<summary>合作推荐 · AdsPower 原始海报</summary>
 
-## 打赏
+[![AdsPower 合作推广：10 环境周卡](assets/partner/adspower-reward.jpg)](https://www.adspower.net/share/IlXV6l)
+
+</details>
+
+<details>
+<summary>联系作者和自愿打赏</summary>
+
+### 打赏
 
 制作这份 skill 不易，如果它对你有帮助，可以根据自己的实际情况进行打赏，作者感激不尽。
 
@@ -283,7 +313,7 @@ sha256sum -c MANIFEST.sha256
 
 ---
 
-## 联系与服务
+### 联系与服务
 
 加我好友沟通，了解防封全链路，也提供全链路防封服务或者单环节交付服务。
 
@@ -293,9 +323,9 @@ sha256sum -c MANIFEST.sha256
 
 <p><img src="assets/qr/wechat-friend.png" alt="微信好友二维码" width="300" /></p>
 
----
+</details>
 
-## 边界声明
+## 使用边界与许可
 
 - 本 skill **完全免费开源**，打赏纯属自愿，不构成任何服务购买或交付承诺；一对一服务请单独沟通。
 - 文中出现的服务器、机场、KYC 等价格均为**市场参考价**，随行情波动；作者提供的服务以实际报价为准。
@@ -303,6 +333,6 @@ sha256sum -c MANIFEST.sha256
 
 ---
 
-## 许可
+### 许可
 
 MIT License，详见 [LICENSE](LICENSE)。转载请注明出处。

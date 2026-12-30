@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 212" width="1280" height="212" role="img" aria-labelledby="title">
+  <title id="title">TokenDock · Claude Field Guide</title>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#eee0ca" opacity=".19"/></pattern>
+    <linearGradient id="sky" x2="1" y2="0"><stop stop-color="#211e1b"/><stop offset="1" stop-color="#38271f"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffd1a6"/><stop offset="1" stop-color="#e26c39"/></linearGradient>
+    <clipPath id="shape"><rect width="1280" height="212" rx="22"/></clipPath>
+    <path id="wave" d="M490 198Q665 84 795 149T1085 161T1350 54"/>
+  </defs>
+  <g clip-path="url(#shape)">
+    <rect width="1280" height="212" fill="url(#sky)"/><rect x="500" width="780" height="212" fill="url(#grid)"/>
+    <rect x="54" y="55" width="98" height="98" rx="25" fill="#c3552f"/><path d="M70 84h66M82 84v44M103 84v29M124 84v44" fill="none" stroke="#fff8e9" stroke-width="7"/>
+    <text x="184" y="111" font-family="Georgia,serif" font-size="73" font-weight="700" letter-spacing="-3" fill="#fff8ed">TokenDock</text>
+    <text x="189" y="151" font-family="monospace" font-size="18" letter-spacing="5" fill="#f9aa78">CLAUDE FIELD GUIDE</text>
+    <g fill="none" stroke="#ee9e63" opacity=".47"><circle cx="990" cy="134" r="155" stroke-dasharray="3 7"/><circle cx="990" cy="134" r="136"/><circle cx="990" cy="134" r="124" opacity=".5"/></g>
+    <circle cx="990" cy="134" r="91" fill="url(#sun)"/>
+    <path fill="#2e221b" d="M681 153h599v70H648z"/>
+    <g fill="none" stroke="#ef925c" stroke-width="1.6" opacity=".69"><use href="#wave"/><use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/><use href="#wave" y="36"/><use href="#wave" y="45"/><use href="#wave" y="54"/></g>
+    <path d="M775 135h371M804 135v34m21-34v42m21-42v48m21-48v54m21-54v55m21-55v59m21-59v62m21-62v63m21-63v64m21-64v60m21-60v54m21-54v47m21-47v42m21-42v36m21-36v30m21-30v26" stroke="#221b17" stroke-width="5"/>
+    <path d="M776 131h369" stroke="#f9dec3" stroke-width="3"/>
+    <path d="M1031 130l6-47h22l6 47M1032 82l16-13 16 13Z" fill="#231d19"/><rect x="1043" y="90" width="10" height="10" rx="2" fill="#f9aa78"/>
+    <path d="M815 57q12-4 20 6q3-13 17-16m-116 48q9-6 19 2q0-10 12-13" stroke="#ffe6c9" stroke-width="2" fill="none"/>
+  </g>
+</svg>
