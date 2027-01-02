@@ -20,11 +20,11 @@ This guide is for Claude web and Claude Code users who want to understand where 
 
 **No guide can guarantee that an account will stay active.** We document accounts that were left to expire or suspended alongside active ones. The free project provides documentation and tools, not a server, account or subscription.
 
-## Orbit dashboard preview
+## Claude management console preview
 
 [![Operations overview — open the timeline](assets/orbit/orbit-overview.webp)](https://tokendock.online/ops#ops-overview)
 
-**December 30, 2026 · 19:04–19:05 Beijing time**. Orbit is part of the managed service, not a feature installed by the free Skill.
+**December 30, 2026 · 19:04–19:05 Beijing time**. The Claude management console is part of the managed service, not a feature installed by the free Skill.
 
 <details>
 <summary>See the account and quota views from the same session</summary>
@@ -35,7 +35,7 @@ This guide is for Claude web and Claude Code users who want to understand where 
 
 </details>
 
-[Workspace demo](https://tokendock.online/claude-full-chain#sec-usage) · [Orbit timeline](docs/orbit-ops.md) · [All field notes](https://tokendock.online/evidence)
+[Workspace demo](https://tokendock.online/claude-full-chain#sec-usage) · [Claude management console timeline](docs/claude-admin.md) · [All field notes](https://tokendock.online/evidence)
 
 ## What you can check
 
@@ -82,7 +82,7 @@ Read the guide at https://github.com/futureYYY/claude-antiban-skill. Verify the 
 | Claude Code | You install it on the server | Installed on the server + **Orca client** |
 | File I/O and commands | **Server side only** | Server + **local machine** (Orca, scoped to a chosen directory) |
 | Delivery | Follow the docs yourself | ZIP bundle + the client's local agent configures it |
-| Monitoring | Self-check scripts | **Orbit dashboard**: survival, quota, nodes, link latency |
+| Monitoring | Self-check scripts | **Claude management console**: survival, quota, nodes, link latency |
 | Manual | `SKILL.md` / `references/` | Client manual (no technical detail) |
 | Warranty | None | **30 days**: replacement account, or pro-rata refund |
 | Timeline | Your own pace | **10 days** (fastest, excluding queue): 3 days of stable use on our side before delivery + 7 days of client trial; final acceptance if still unbanned |
@@ -134,11 +134,11 @@ Full ban email + Chinese translation + details: <https://tokendock.online/eviden
 
 - **2026-12-30 19:04–19:05 · one snapshot**: 2 managed accounts, 100% survival (19 d / 17 d 20 h); 0 five-hour alarms, 0 weekly alarms (us4837 weekly 24%, us9929 weekly 98%); Claude survival 100% (2/2), token usage 622.93M (+117.3%).
 - **2026-12-25 20:12–20:14**: 2 managed accounts, 100% survival, token usage 121.45M.
-- **2026-12-21**: first public Orbit dashboard screenshots, 3 nodes online.
+- **2026-12-21**: first public Claude management console screenshots, 3 nodes online.
 - **2026-12-16**: evidence page updated, two Pro accounts active.
 - **2026-12-11 → 12-12**: first authorization of both accounts.
 
-Full timeline and screenshots: [docs/orbit-ops.md](docs/orbit-ops.md)
+Full timeline and screenshots: [docs/claude-admin.md](docs/claude-admin.md)
 
 </details>
 
